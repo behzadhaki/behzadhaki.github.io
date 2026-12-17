@@ -4,21 +4,20 @@
 \usepackage[scale=0.75]{geometry}
 
 \name{Behzad}{Haki}
-\address{Barcelona, Spain / Vancouver, Canada}
+\title{Machine Learning Research Engineer}
+\address{Barcelona, Spain / Vancouver, Canada}{Canadian citizen · EU long-term resident (Spain)}
 \phone[mobile]{+34~684306775 / +1~(778)~386~1367}
-\email{behzad.haki@upf.edu}
-\homepage{www.behzadhaki.com}
-% \social[linkedin]{behzad-haki-141bb18b}
+\email{haki.behzad@gmail.com}
+\homepage{behzadhaki.com}
+\social[linkedin]{behzad-haki-141bb18b}
 \social[github]{behzadhaki}
 
 \begin{document}
 \makecvtitle
 
-% \section{Overview}
-%
-% \cvitem{}{
-% Researcher and engineer working at the intersection of sound and music, interaction, and technology. My PhD and subsequent research at UPF focused on designing, building, and evaluating real-time interactive systems in close collaboration with musicians and public audiences. Before moving into academia, I spent five years as an acoustic consultant, where much of my work centered on environmental noise, occupational health, and ensuring acoustically safe and comfortable living spaces.}
-% % \cventry{}{}{}{}{}{}
+\section{Overview}
+
+\cvitem{}{Machine learning researcher with a PhD, 14 publications (9 as first or joint first author) and over ten years of engineering experience, working on generative sequence models and real-time inference. My PhD and subsequent research at the Music Technology Group (UPF) focused on designing, training, deploying and evaluating generative models that run in real time, from collecting datasets from thousands of public participants to shipping models as C++ plugins and embedded hardware, through a participatory design process with professional musicians. Before that, I spent five years as an acoustic engineer and consultant, working on environmental noise, room acoustics and loudspeaker and haptic system design.}
 
 % _____________________________________
 \section{Education}
@@ -28,7 +27,7 @@
 % }
 
 \cventry{2020--2024}{PhD in Sound and Music Computing}{\newline Universitat Pompeu Fabra (UPF)}{Barcelona, Spain}{}{
-My dissertation, \textit{Design, Development, and Deployment of Real-Time Drum Accompaniment Systems}, examines the generation of real-time symbolic drum accompaniments with a focus on live improvisation contexts. Over the course of this research, supervised by Dr. Sergi Jordà, I designed, developed, and evaluated three accompaniment systems of increasing complexity, each built around lightweight generative models optimized for real-time performance. Each system was evaluated using a combination of objective measures --- including computational performance benchmarks, model quality analyses (generation diversity, interpolation quality, and rhythmic characteristics) --- and qualitative evaluations through structured sessions with professional musician Raül Refree, whose iterative feedback directly shaped subsequent system designs, ultimately leading to a series of live public performances with the developed systems. Beyond the primary systems, this work produced several secondary contributions, including NeuralMidiFx, a wrapper for deploying neural networks as VST plugins, two novel datasets (TapTamDrum and El Bongosero), and an exploration of audio-domain adaptations. A hardware Eurorack version of one of the systems was also designed and deployed.
+My dissertation, \textit{Design, Development, and Deployment of Real-Time Drum Accompaniment Systems}, examines the generation of real-time symbolic drum accompaniments with a focus on live improvisation contexts. The work began with an autoregressive Transformer-XL model for long-term generation; because it was too slow for live use, I designed a compact, tokenization-free sequence representation and non-autoregressive Transformer models that generate in real time. Over the course of this research, supervised by Dr. Sergi Jordà, I designed, developed, and evaluated three accompaniment systems of increasing complexity, each built around lightweight generative models optimized for real-time performance. Each system was evaluated using a combination of objective measures --- including computational performance benchmarks, model quality analyses (generation diversity, interpolation quality, and rhythmic characteristics) --- and qualitative evaluations through structured sessions with professional musician Raül Refree, whose iterative feedback directly shaped subsequent system designs, ultimately leading to a series of live public performances with the developed systems. Beyond the primary systems, this work produced several secondary contributions, including NeuralMidiFx, a wrapper for deploying neural networks as VST plugins, two novel datasets (TapTamDrum and El Bongosero), and an exploration of audio-domain adaptations. A hardware Eurorack version of one of the systems was also designed and deployed.
 }
 
 
@@ -56,15 +55,17 @@ my final year.
 % % \cventry{}{}{}{}{}{}
 
 % _____________________________________
-\newpage
 \section{Skills}
-\cvitem{Programming}{Software Design, Software Development, Software Testing, Python, C/C++, Matlab, Pure Data, Max/MSP, Concurrent Programming, Multi-Threaded Programming, PyTorch, Libtorch, ONNX, TensorFlow, JUCE, Docker, Linux, VST Plugin Development, Interface Development, Deployment of Neural Networks, Essentia.}
+\cvitem{Machine Learning}{PyTorch, TensorFlow, Transformers (autoregressive and encoder-based), VAEs and autoencoders, generative sequence modeling, sequence representation and tokenization design, neural audio codecs, evaluation of generative models (objective metrics, user studies, participatory design), dataset design, collection and curation, data analysis, visualization and inspection.}
 \cvitem{}{}
 
-\cvitem{Hardware}{PCB Design, PCB Manufacturing, Circuit Design, Testing, Fabrication, Eurorack Module Development.}
+\cvitem{Deployment}{C/C++, Python, TorchScript/LibTorch, ONNX, inference optimization under latency and compute limits, real-time and multi-threaded inference, parallel GPU training and hyperparameter sweeps on HPC clusters (Slurm), JUCE (VST3/AU plugins), WebAssembly, Docker, Linux, Git, software testing.}
 \cvitem{}{}
 
-\cvitem{Data Science}{Deep Learning. NLP Techniques for Music Generation. Collection, Curation and Processing of Large-scale Datasets. Data Analysis and Visualization. }
+\cvitem{Signal Processing}{DSP, time--frequency analysis (FFT, fractional Fourier transform), audio feature extraction, Essentia, MATLAB, Max/MSP, Pure Data.}
+\cvitem{}{}
+
+\cvitem{Hardware}{Circuit design, PCB design and manufacturing, testing, Eurorack module development.}
 \cvitem{}{}
 
 \cvitem{Acoustics}{EASE, CadnaA, ARTA, winMLS, LEAP EnclosureShop and CrossoverShop.}
@@ -76,50 +77,68 @@ my final year.
 
 \section{Work Experience}
 
-\cventry{2024--2025}{Research Engineer}{Universitat Pompeu Fabra}{Barcelona, Spain}{}{
-• Led research projects in collaboration with undergraduate, master's, and PhD students on interactive sound systems
-• Designed and developed interactive sonic installations for general public audiences
-• Translated research outcomes into polished, ready-to-use applications for music production, disseminating research-driven tools to practitioners beyond academia
-• Curated, maintained, and packaged open-source tools developed at the Music Technology Group for public release
-• Collaborated with artists on designing and staging live performances integrating interactive generative systems
-• Designed and conducted experiments for collecting crowd-sourced, open-source datasets from public participants
+\cventry{Feb--Aug 2026}{Independent Researcher}{In collaboration with the Music Technology Group, Universitat Pompeu Fabra}{Barcelona, Spain}{}{
+• Continued research with MTG colleagues after my contract ended; completed and published two papers (Journal of the Audio Engineering Society 2026 and AIMC 2026)
+}
+\cventry{}{}{}{}{}{}
+
+\cventry{2024--Jan 2026}{Research Engineer}{Music Technology Group, Universitat Pompeu Fabra}{Barcelona, Spain}{}{
+• Co-developed an autoencoder-style neural network that learns a continuous inverse of a nonlinear signal mapping, replacing stochastic, discontinuous numerical solvers with a smooth, controllable model that runs in real time (AIMC 2026)
+\newline • Co-led (joint first author) a real-time sound synthesis and processing framework based on a low-latency approximation of the fractional Fourier transform, introducing five new processing techniques (Journal of the Audio Engineering Society, 2026)
+\newline • Co-supervised a project training Transformer models to reproduce expressive timing and dynamics from annotated drum performances (ICMC 2025), and deployed the model as a VST/AU plugin
+\newline • Co-led (joint first author) the adaptation of a deployed generative system to a live pipe-organ concert at Palau Güell (NIME 2025)
+\newline • Turned research prototypes into packaged, ready-to-use applications for music production, and maintained and released open-source tools from the Music Technology Group
+\newline • Led research projects with master's and PhD students on interactive sound systems
+\newline • Designed interactive sound installations for the general public, and ran experiments that collected crowd-sourced, open datasets from public participants
+\newline • Collaborated with artists on designing and staging live performances with interactive generative systems
+}
+\cventry{}{}{}{}{}{}
+
+\cventry{2020--2024}{PhD Researcher}{Music Technology Group, Universitat Pompeu Fabra}{Barcelona, Spain}{}{
+• Showed that an autoregressive Transformer-XL model (NIME 2021) was too slow for live use, then designed a compact, tokenization-free sequence representation and non-autoregressive Transformer models that generate in real time
+\newline • Designed, trained and deployed three generative systems of increasing complexity (Transformer encoder, then VAE) for real-time accompaniment, sized for low-latency CPU inference
+\newline • Built two open datasets: 6,000+ sessions from 3,000+ participants through a six-month public installation at CCCB Barcelona (El Bongosero, ISMIR 2024), and 1,116 expert-performed patterns (TapTamDrum, ISMIR 2023)
+\newline • Built NeuralMidiFx, an open-source C++/JUCE framework that deploys PyTorch models (via TorchScript) as VST3 plugins with multi-threaded inference
+\newline • Evaluated each system with objective metrics (latency benchmarks, generation diversity, latent-space interpolation) and structured sessions with a professional musician as design partner
+\newline • Co-developed an embedded hardware version (Eurorack module) that runs the generative model on the device, including the circuit and PCB design
+\newline • Taught four undergraduate and master's courses and co-supervised 12 master's and 3 undergraduate theses
 }
 \cventry{}{}{}{}{}{}
 
 \cventry{2014--2019}{Acoustic Engineer/Consultant}{BAP Acoustics}{Vancouver, Canada}{}{
 • Conducted noise and vibration measurements
-• Modeled and simulated noise emissions from existing and proposed future noise sources
-• Conducted room acoustic measurements
-• Modeled and simulated acoustics of indoor spaces
-• Simulated loudspeaker drivers based on electrical and acoustical measurements
-• Designed loudspeaker cabinets and cross-over circuits for specialized applications
-• Designed and developed loudspeaker and haptic vibration systems for amusement park ride simulators, creating immersive acoustic experiences emulating real-world vehicles
-• Simulated outdoor public warning systems
-• Developed specialized software implementing acoustic standards
-• Measured noise from railways to monitor the corrugation of tracks
-• Wrote memorandums and reports
+\newline • Modeled and simulated noise emissions from existing and proposed future noise sources
+\newline • Conducted room acoustic measurements
+\newline • Modeled and simulated acoustics of indoor spaces
+\newline • Simulated loudspeaker drivers based on electrical and acoustical measurements
+\newline • Designed loudspeaker cabinets and cross-over circuits for specialized applications
+\newline • Designed and developed loudspeaker and haptic vibration systems for amusement park ride simulators, creating immersive acoustic experiences emulating real-world vehicles
+\newline • Simulated outdoor public warning systems
+\newline • Developed specialized software implementing acoustic standards
+\newline • Measured noise from railways to monitor the corrugation of tracks
+\newline • Wrote memorandums and reports
 }
 \cventry{}{}{}{}{}{}
 
 % _____________________________________
-\newpage
 \section{Teaching Experience}
 \cventry{Fall 2019}{Introduction To Programming (First Year Engineering)}{\newline Department of Information and Communications Technologies (DTIC)
-\newline Universitat Pompeu Fabra (UPF)}{}{}{This introductory course provides engineering students with a foundational understanding of programming, with a specific focus on Python. Through hands-on exercises, students are acquainted with the basics of Python programming, equipping them with essential coding skills that serve as a stepping stone for more advanced computational tasks.}
+\newline Universitat Pompeu Fabra (UPF)}{}{}{Introductory programming in Python for first-year engineering students, taught through hands-on exercises.}
 \cventry{}{}{}{}{}{}
 
 
 
 \cventry{Winter 2020}{Electronic Music Production Lab (Fourth Year Engineering)}{\newline Department of Information and Communications Technologies (DTIC)
-\newline Universitat Pompeu Fabra (UPF)}{}{}{Tailored for senior engineering students, this lab-oriented course delves into the realm of electronic music production. Utilizing the Pure Data environment, participants explore the intricacies of audio digital signal processing (DSP), gaining hands-on experience in crafting sound and understanding the underlying technical processes.}
+\newline Universitat Pompeu Fabra (UPF)}{}{}{Lab course for senior engineering students on audio digital signal processing (DSP) and sound design in Pure Data.}
 \cventry{}{}{}{}{}{}
 
-\cventry{Winter 2021, 2022, 2023}{Computer Organization  (First Year Engineering)}{\newline Department of Information and Communications Technologies (DTIC)}{}{}{A fundamental course for first-year engineering students, Computer Organization offers a deep dive into the architecture and operation of computers. Key topics include memory management techniques, the nuances of assembly language, and other foundational concepts that underpin the organization and functioning of computing systems.}
+\cventry{Winter 2021, 2022, 2023}{Computer Organization  (First Year Engineering)}{\newline Department of Information and Communications Technologies (DTIC)
+\newline Universitat Pompeu Fabra (UPF)}{}{}{Computer architecture for first-year engineering students: how computers operate, memory management and assembly language.}
 \cventry{}{}{}{}{}{}
 
 
 \cventry{Winter 2021, 2022, 2023}{Computational Music Creativity (Masters)}{\newline Department of Information and Communications Technologies (DTIC)
-\newline Universitat Pompeu Fabra (UPF)}{}{}{Situated at the intersection of music and technology, this master's level course delves into the world of computational music creativity. Participants are introduced to the basics of deep generative models, providing insights into how advanced algorithms can be leveraged to foster musical creativity and innovation.}
+\newline Universitat Pompeu Fabra (UPF)}{}{}{Master's course introducing deep generative models and how they can be used in music creation.}
 \cventry{}{}{}{}{}{}
 
 % _____________________________________
@@ -133,7 +152,6 @@ my final year.
 
 
 % _____________________________________
-\newpage
 \section{Supervisions}
 \cvitem{}{At UPF, I had the opportunity to collaborate with, and along with Dr. Sergi Jordà, co-supervise a diverse group of students. Most of these collaborations led to academic publications at peer-reviewed conferences.}
 
@@ -141,7 +159,7 @@ my final year.
 \cventry{2024-25}{3 Master Students, 1 PhD Candidate}{UPF, DTIC}{}{}{}
 \cventry{}{}{}{}{}{}
 
-\cventry{2022-23}{3 Master Students, 2 Undergraduate Student}{UPF, DTIC}{}{}{}
+\cventry{2022-23}{3 Master Students, 2 Undergraduate Students}{UPF, DTIC}{}{}{}
 \cventry{}{}{}{}{}{}
 
 \cventry{2020-21}{3 Master Students}{UPF, DTIC}{}{}{}
@@ -209,14 +227,14 @@ my final year.
 \cventry{2025}{New Interfaces for Musical Expression Conference (NIME)}{}{}{}{}
 \cventry{}{}{}{}{}{}
 
-\cventry{2025}{International Conference on on AI and Musical Creativity (AIMC)}{}{}{}{}
+\cventry{2025}{International Conference on AI and Musical Creativity (AIMC)}{}{}{}{}
 \cventry{}{}{}{}{}{}
 
 \cventry{2024}{New Interfaces for Musical Expression Conference (NIME)}{}{}{}{}
 \cventry{}{}{}{}{}{}
 
 
-\cventry{2023}{International Conference on on AI and Musical Creativity (AIMC)}{}{}{}{}
+\cventry{2023}{International Conference on AI and Musical Creativity (AIMC)}{}{}{}{}
 \cventry{}{}{}{}{}{}
 
 
@@ -228,36 +246,51 @@ my final year.
 
 % _____________________________________
 \section{Datasets}
-\cventry{2023-24}{TapTamDrum}{}{\newline \url{https://taptamdrum.github.io/}}{}{A novel dataset of repeated dualizations from four experienced drummers. This collection consists of 1116 dualized drum patterns.}
+\cventry{2023-24}{TapTamDrum}{}{\newline \url{https://taptamdrum.github.io/}}{}{Dataset of 1,116 two-hand reductions (dualizations) of complex drum patterns, performed repeatedly by four experienced drummers (ISMIR 2023).}
 \cventry{}{}{}{}{}{}
 
-\cventry{2023-24}{El Bongosero}{}{\newline \url{https://elbongosero.github.io/}}{}{A large dataset of concurrent drum and bongo improvisations collected as part of the ongoing AI exhibition held at CCCB. This dataset consists of over 6000 improvisations from over 3000 participants.}
+\cventry{2023-24}{El Bongosero}{}{\newline \url{https://elbongosero.github.io/}}{}{Crowd-sourced dataset of over 6,000 improvised hand-percussion (bongo) rhythms paired with drum patterns, from over 3,000 visitors to a six-month AI exhibition at CCCB Barcelona (ISMIR 2024).}
 \cventry{}{}{}{}{}{}
 
 % _____________________________________
 \section{Open-Source Projects}
-\cventry{2020-2024}{GrooveTansformer: A Suite of Generative Models}{}{\newline \url{https://github.com/behzadhaki/GrooveTransformer}}{}{This suite encompasses a collection of generative transformer models specifically tailored for the generation of symbolic drum patterns. Built on the transformer architecture, these models leverage advanced deep generative techniques to produce rhythmic sequences. The project is open-sourced and accessible to the global community, inviting collaboration and further exploration.}
+\cventry{2026}{Real-time FRFT for Max and Max for Live}{}{\newline \url{https://behzadhaki.com/works/max/frft/}}{}{Real-time fractional Fourier transform tools for sound synthesis and processing, implementing the techniques from the JAES 2026 paper.}
 \cventry{}{}{}{}{}{}
 
-
-
-\cventry{2023}{GrooveTansformer: Eurorack Module}{}{}{}{In 2023, the 'GrooveTransformer' took a groundbreaking leap, evolving from a purely digital realm to the tactile world of Eurorack modules. Recognizing the potential of merging modern machine learning capabilities with the hands-on, modular approach of Eurorack, this initiative aimed to amplify user engagement and control in music generation. }
+\cventry{2026}{FRFT in the Browser}{}{\newline \url{https://behzadhaki.com/works/web-widgets/frft-in-the-browser/}}{}{WebAssembly ports of the fractional Fourier transform, with a collection of interactive widgets that can be embedded in web pages.}
 \cventry{}{}{}{}{}{}
 
-\cventry{2023}{NeuralMidiFx}{}{\newline \url{https://neuralmidifx.github.io/}}{}{Addressing the deployment challenges of AI music generators in musician-favored platforms like DAWs, I developed NeuralMidiFx. This open-source template streamlines the integration of neural-based music systems as VST3 plugins. With a focus on ease of use, NeuralMidiFx reduces technical hurdles, empowering researchers to easily share their generative tools with a broader audience.}
+\cventry{2026}{Realtime Neural QDTS (co-developer)}{}{\newline \url{https://behzadhaki.com/works/max/neural-qdts/}}{}{Real-time neural synthesizer of quadratic difference tone spectra for Max and Max for Live, based on the model from the AIMC 2026 paper.}
 \cventry{}{}{}{}{}{}
 
-\cventry{2021-2023}{Groove2Drum VST}{}{\newline \url{https://github.com/behzadhaki/Groove2DrumVST}}{}{An advanced VST plugin deploying the GrooveTransformer modules, Groove2Drum offers musicians immediate generative drum pattern capabilities for both composition and accompaniment, seamlessly integrating AI-driven rhythms into standard music production workflows.}
+\cventry{2025}{Freesound Rack}{}{\newline \url{https://behzadhaki.com/works/plugins/freesound-rack/}}{}{VST, AU and standalone plugin that searches and loads sounds from the Freesound database through its web API, directly inside a music-production app. I also ported the existing Freesound Simple Sampler plugin (Ramires and Font) to version 2 of the Freesound API.}
 \cventry{}{}{}{}{}{}
 
-\cventry{2020-2023}{TapTamDrum Dataset}{}{\newline \url{https://taptamdrum.github.io/}}{}{Inspired by traditional drumming practices, TapTamDrum offers a dual-voice reduction dataset, capturing the essence of complex drum patterns using hands-only interpretations. Collected from four experienced drummers, this resource simplifies multi-voiced sequences for rhythm analysis and generation, providing a unique lens for rhythmic exploration.}
+\cventry{2025}{HumanizeCandombe VST}{}{\newline \url{https://behzadhaki.com/works/plugins/humanize-candombe-vst/}}{}{VST/AU plugin that deploys a Transformer microtiming model to add learned timing and velocity variation to quantized MIDI sequences (ICMC 2025).}
 \cventry{}{}{}{}{}{}
 
-\cventry{2020-22}{MonotonicGrooveTransformer}{}{\newline \url{https://github.com/behzadhaki/MonotonicGrooveTransformer}}{}{Designed for live musical accompaniment, this system utilizes a transformer encoder model trained to generate drum patterns from rhythmic inputs. Despite its training on short samples, strategic design enables it to accompany extended musical sequences seamlessly in real-time.}
+\cventry{2025}{Markov Accompaniment and MultiStream Rhythmic Modulations}{}{\newline \url{https://behzadhaki.com/works/max/markov-accompaniment/}}{}{Max for Live devices that generate accompaniment tracks and rhythmically interlocked modulation curves using Markov chains; the accompaniment device was used in the Palau Güell pipe-organ performance.}
 \cventry{}{}{}{}{}{}
 
-\cventry{2020-22}{TransformerGrooveInfilling}{}{\newline \url{https://transformergrooveinfilling.github.io/}}{}{Utilizing Transformer-based models, this tool augments audio drum loops with fitting symbolic events. By converging raw audio with symbolic transcriptions through a spectral approach, a real-time VST plugin is provided, seamlessly integrating its generative strengths into live production.}
+\cventry{2025}{GrooveTransformer VST}{}{\newline \url{https://behzadhaki.com/works/plugins/groove-transformer/}}{}{Performance-oriented generative rhythm sequencer plugin, driven by live MIDI or audio input.}
+\cventry{}{}{}{}{}{}
 
+\cventry{2023--2025}{GrooveTransformer Eurorack Module}{}{\newline \url{https://behzadhaki.com/works/hardware/groove-transformer-eurorack/}}{}{Hardware generative sequencer built around a VAE that runs on the module itself; takes MIDI and audio input and outputs MIDI and control voltages. Co-developed with Nicholas Evans, including the circuit and PCB design.}
+\cventry{}{}{}{}{}{}
+
+\cventry{2020--2024}{GrooveTransformer: A Suite of Generative Models}{}{\newline \url{https://github.com/behzadhaki/GrooveTransformer}}{}{Collection of Transformer-based generative models for symbolic drum patterns, developed during my PhD.}
+\cventry{}{}{}{}{}{}
+
+\cventry{2023}{NeuralMidiFx}{}{\newline \url{https://neuralmidifx.github.io/}}{}{Open-source C++/JUCE template for deploying PyTorch models (via TorchScript) as VST3 plugins, with multi-threaded inference, so researchers can put their generative models in musicians' production software without writing plugin code from scratch.}
+\cventry{}{}{}{}{}{}
+
+\cventry{2021--2023}{Groove2Drum VST}{}{\newline \url{https://github.com/behzadhaki/Groove2DrumVST}}{}{VST3 plugin that deploys GrooveTransformer models to generate MIDI drum accompaniments in real time, for composition and live accompaniment.}
+\cventry{}{}{}{}{}{}
+
+\cventry{2020--2022}{MonotonicGrooveTransformer}{}{\newline \url{https://github.com/behzadhaki/MonotonicGrooveTransformer}}{}{Transformer encoder that generates drum patterns from a single rhythmic input line for live accompaniment. Although trained on short loops, it accompanies longer performances in real time.}
+\cventry{}{}{}{}{}{}
+
+\cventry{2020--2022}{TransformerGrooveInfilling}{}{\newline \url{https://transformergrooveinfilling.github.io/}}{}{Transformer models that add fitting symbolic drum events to audio drum loops, using a spectral representation of the audio; released as a real-time VST plugin.}
 \cventry{}{}{}{}{}{}
 
 
@@ -283,7 +316,7 @@ my final year.
 \cventry{June 2025}{+RAIN Film Festival}{Barcelona, Spain}{}{}{My colleague Nicholas Evans, and \textit{nara is neus}, performed at the +RAIN festival in which the system developed for the Palau Güell live show was used in a different context.}
 \cventry{}{}{}{}{}{}
 
-\cventry{Nov 2024}{Palau Güell Live Show}{Barcelona, Spain}{}{}{The second performance of Raül Refree with the last transformer-based generative system. In this live show, Refree plays the organ at the venue, and the generative system generates accompaniments that will be played on a secondary organ. In this live show, we explore whether and how a generative system can be used in a context for which it was not designed.}
+\cventry{Nov 2024}{Palau Güell Live Show}{Barcelona, Spain}{}{}{Second live performance with Raül Refree. Refree played the venue's pipe organ while the generative system played accompaniments on a second organ, testing how a generative system behaves in a context it was not designed for (NIME 2025).}
 \cventry{}{}{}{}{}{}
 
 \cventry{Feb 2024}{CCCB Live Show}{Barcelona, Spain}{}{}{The first performance of Raül Refree with the GrooveTransformer system. In this live show, Refree did an improvised performance with the system.}
@@ -327,7 +360,7 @@ Acoustics Online Blog. May, 2015. \url{https://bapacoustics.com/good-communicati
 \section{Languages}
 \cvitemwithcomment{English}{Fluent}{}
 \cvitemwithcomment{Farsi}{Fluent}{}
-% \cvitemwithcomment{Spanish}{Beginner}{}
+\cvitemwithcomment{Spanish}{A2}{}
 
 \cventry{}{}{}{}{}{}
 

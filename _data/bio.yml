@@ -49,14 +49,18 @@ education:
       software: [PyTorch/Libtorch, ONNX/ORT, Python, C++, Plugin Dev, Embedded Systems, Hardware Prototyping]
 
 skills:
-  - label: Data Science
+  - label: Machine Learning
     topics:
       - Generative NN
       - Autoregressive Models
       - Transformers
+      - Sequence Modeling
+      - Neural Audio Codecs
+      - NLP
       - Real-Time Systems
       - DL/ML Model Dev
       - Dataset Creation
+      - Data Visualization & Inspection
       - Optimization & Deployment
 
     software:
@@ -64,6 +68,7 @@ skills:
       - PyTorch/Libtorch
       - ONNX/ORT
       - Docker
+      - Slurm/HPC
 
   - label: Sound & Music Technology
     topics:

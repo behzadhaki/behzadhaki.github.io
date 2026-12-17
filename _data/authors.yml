@@ -1,8 +1,8 @@
 behzad-haki:
   name: Behzad Haki
   avatar: /assets/img/prof_pic.jpg
-  description: PhD Candidate at the Music Technology Group, UPF, Barcelona. Research focus on real-time drum generation.
-  email: behzad.haki@upf.edu
+  description: Machine learning research engineer (PhD, Music Technology Group, UPF, Barcelona). Generative models, real-time inference and deployment.
+  email: haki.behzad@gmail.com
   website: https://behzadhaki.github.io
 
 nick-evans:

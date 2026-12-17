@@ -28,6 +28,10 @@ REPO     = HERE.parent.parent          # two levels up from assets/cv_latex/
 CV_TEX   = HERE / "cv.tex"
 BIB_FILE = HERE / "publications.bib"
 PDF_OUT  = REPO / "assets" / "pdf" / "CV_Behzad.pdf"
+RESUME_TEX = HERE / "resume.tex"
+RESUME_OUT = REPO / "assets" / "pdf" / "Resume_Behzad.pdf"
+RESUME_AUDIO_TEX = HERE / "resume_audio.tex"
+RESUME_AUDIO_OUT = REPO / "assets" / "pdf" / "Resume_Behzad_Audio.pdf"
 MD_OUT   = REPO / "_pages" / "cv.md"
 
 # Single bib source — the main site bib (richer metadata, used for both web page and PDF)
@@ -611,7 +615,9 @@ hide_title: true
 ---
 
 <div style="text-align:right; margin-bottom:1.5rem;">
-  <a href="/assets/pdf/CV_Behzad.pdf" class="pub-link" target="_blank">⬇&nbsp;Download PDF</a>
+  <a href="/assets/pdf/Resume_Behzad.pdf" class="pub-link" target="_blank">⬇&nbsp;Resume (2&nbsp;pages)</a>
+  &nbsp;
+  <a href="/assets/pdf/CV_Behzad.pdf" class="pub-link" target="_blank">⬇&nbsp;Academic CV (full)</a>
 </div>
 
 """
@@ -677,7 +683,7 @@ def compile_pdf(tex_path: Path, bib_path: Path, out_pdf: Path):
             return r.returncode == 0
 
         ok  = run([pdflatex, "-interaction=nonstopmode", stem + ".tex"])
-        if bibtex:
+        if bibtex and "\\bibliography" in tex_path.read_text(encoding="utf-8"):
             run([bibtex, stem])
         ok &= run([pdflatex, "-interaction=nonstopmode", stem + ".tex"])
         ok &= run([pdflatex, "-interaction=nonstopmode", stem + ".tex"])
@@ -717,6 +723,16 @@ def main():
     # 4. Compile PDF (uses site bib, Jekyll front matter stripped automatically)
     print("\nCompiling PDF ...")
     compile_pdf(CV_TEX, SITE_BIB, PDF_OUT)
+
+    # 5. Compile the 2-page resume
+    if RESUME_TEX.exists():
+        print("\nCompiling resume PDF ...")
+        compile_pdf(RESUME_TEX, SITE_BIB, RESUME_OUT)
+
+    # 6. Compile the audio-focused resume variant
+    if RESUME_AUDIO_TEX.exists():
+        print("\nCompiling audio resume PDF ...")
+        compile_pdf(RESUME_AUDIO_TEX, SITE_BIB, RESUME_AUDIO_OUT)
 
     print("\n=== Done ===")
     print("Run  bundle exec jekyll serve  to preview the site.")

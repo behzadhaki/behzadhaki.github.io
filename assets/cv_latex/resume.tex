@@ -1,0 +1,156 @@
+% General resume (ML / AI research roles, any industry). Linked from the website and LinkedIn.
+% Audio-focused variant: resume_audio.tex. Single column, no tables or graphics, so
+% applicant-tracking systems can parse it. Compile with:  pdflatex resume.tex
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=1.7cm,top=1.4cm,bottom=1.4cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\definecolor{accent}{HTML}{1F3A5F}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1.5pt,topsep=2pt,parsep=0pt,label=\textbullet}
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{}[\vspace{-0.5ex}\color{accent}\rule{\linewidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+
+% \role{Title}{Organization, City}{Dates}
+\newcommand{\role}[3]{\textbf{#1} \hfill #3\\ \textit{#2}\par\vspace{1pt}}
+
+\begin{document}
+
+% ───────────────────────────── Header
+\begin{center}
+{\LARGE\bfseries Behzad Haki}\\[3pt]
+{\large Machine Learning Researcher \,·\, Generative Sequence Models \,·\, End-to-End ML, from Data to Deployment}\\[4pt]
+Barcelona, Spain / Vancouver, Canada \,|\, +34 684 306 775 \,|\, +1 (778) 386 1367\\
+\href{mailto:haki.behzad@gmail.com}{haki.behzad@gmail.com} \,|\,
+\href{https://behzadhaki.com}{behzadhaki.com} \,|\,
+\href{https://github.com/behzadhaki}{github.com/behzadhaki} \,|\,
+\href{https://www.linkedin.com/in/behzad-haki-141bb18b}{linkedin.com/in/behzad-haki-141bb18b}\\[2pt]
+\textit{Canadian citizen \,·\, EU long-term resident (Spain) \,—\, no sponsorship required in Canada or Spain}
+\end{center}
+
+% ───────────────────────────── Summary
+\section{Summary}
+Machine learning researcher with a PhD, 14 publications (9 as first or joint first author) and over ten years of
+engineering experience. I own ML projects end to end: collecting and curating data, designing representations,
+developing and training Transformer, VAE and autoencoder models in PyTorch, evaluating them, and deploying them
+for low-latency inference in C++ on desktop and embedded hardware. My models work with both continuous signals
+and discrete event sequences, and run in real time under tight latency and compute limits. I evaluate with
+objective metrics and with users in the loop, which shapes what gets built next. Most of my work has been applied to
+audio and music; the methods carry over to any sequential or time-series data.
+
+% ───────────────────────────── Skills
+\section{Skills}
+\textbf{Machine learning:} PyTorch, TensorFlow, Transformers (autoregressive and non-autoregressive), VAEs and
+autoencoders, generative sequence modeling, time-series and event-sequence modeling, representation and
+tokenization design, neural audio codecs, model evaluation (objective metrics, user studies)\\
+\textbf{Data:} dataset design, large-scale public data collection, annotation, curation, analysis, visualization and inspection\\
+\textbf{Deployment \& engineering:} Python, C/C++, TorchScript/LibTorch, ONNX, inference optimization under
+latency and compute limits, multi-threaded real-time inference, parallel GPU training and hyperparameter sweeps on HPC clusters (Slurm), WebAssembly, Docker, Linux, Git, testing\\
+\textbf{Signal processing \& hardware:} DSP, time–frequency analysis (FFT, fractional Fourier transform), feature
+extraction, MATLAB, embedded deployment, circuit and PCB design
+
+% ───────────────────────────── Experience
+\section{Experience}
+
+\role{Independent Researcher}{In collaboration with the Music Technology Group, Universitat Pompeu Fabra (UPF), Barcelona}{Feb 2026 -- Aug 2026}
+\begin{itemize}
+  \item Continued research with MTG colleagues after my contract ended; completed and published two papers
+        (\textit{Journal of the Audio Engineering Society} 2026 and AIMC 2026, both described below).
+\end{itemize}
+
+\role{Research Engineer}{Music Technology Group, Universitat Pompeu Fabra (UPF), Barcelona}{2024 -- Jan 2026}
+\begin{itemize}
+  \item Co-developed an autoencoder-style neural network that learns a continuous inverse of a nonlinear signal
+        mapping, replacing stochastic, discontinuous numerical solvers with a smooth, controllable model that runs
+        in real time (AIMC 2026).
+  \item Co-led (joint first author) a real-time signal synthesis and processing framework built on a low-latency
+        approximation of the fractional Fourier transform, introducing five new processing techniques; released it as
+        C++ and WebAssembly tools (\textit{Journal of the Audio Engineering Society}, 2026).
+  \item Co-supervised a project training Transformer sequence models to reproduce fine-grained timing and intensity
+        patterns from annotated event data, evaluated with distribution-level metrics (ICMC 2025); then deployed the
+        model myself as a desktop plugin.
+  \item Co-led (joint first author) the adaptation of a deployed generative system to an unplanned use case and
+        analyzed how it behaved outside its training conditions (NIME 2025).
+  \item Turned research prototypes into packaged, ready-to-use applications, and maintained and released
+        open-source tools from the group. Led research projects with three master's students and one PhD candidate.
+\end{itemize}
+
+\role{PhD Researcher}{Music Technology Group, Universitat Pompeu Fabra (UPF), Barcelona}{2020 -- 2024}
+\begin{itemize}
+  \item Owned the full pipeline for three generative systems of increasing complexity, from data collection and
+        model design through training, evaluation and deployment for low-latency CPU inference.
+  \item Showed that an autoregressive Transformer-XL model (NIME 2021) was too slow for real-time use, then designed a
+        compact, tokenization-free sequence representation and non-autoregressive Transformer and VAE models that
+        generate in real time.
+  \item Worked across modalities: models that take continuous audio signals (spectral representations) or discrete
+        event sequences (MIDI) as input, and generate event sequences in real time (NIME 2023, AIMC 2022).
+  \item Built two open datasets: \textbf{6,000+ sessions from 3,000+ participants} collected through a six-month
+        public installation (El Bongosero, ISMIR 2024), and 1,116 expert-performed sequences (TapTamDrum, ISMIR 2023).
+  \item Built \textbf{NeuralMidiFx}, an open-source C++ framework that deploys PyTorch models (via TorchScript)
+        as desktop plugins with multi-threaded inference; ran a hands-on workshop for it at AIMC 2023.
+  \item Evaluated each system with objective metrics (latency benchmarks, generation diversity, latent-space
+        interpolation) and with an expert user in the loop, whose structured feedback shaped each new model.
+  \item Co-developed an embedded hardware device that runs the generative model on board, including the circuit and
+        PCB design. Systems were used in public performances in Barcelona.
+  \item Taught four university courses and co-supervised 12 master's and 3 undergraduate theses.
+\end{itemize}
+
+\role{Acoustic Engineer / Consultant}{BAP Acoustics, Vancouver}{2014 -- 2019}
+\begin{itemize}
+  \item Built simulation models of environmental noise and room acoustics from field measurements, for
+        building, infrastructure and public-warning-system projects.
+  \item Developed in-house software that implements acoustic standards, and analyzed railway noise measurements
+        to monitor rail-track corrugation.
+  \item Designed loudspeaker and haptic vibration systems for amusement-park ride simulators.
+\end{itemize}
+
+% ───────────────────────────── Publications
+\section{Selected Publications}
+14 publications at JAES, ISMIR, NIME, ICMC and AIMC (* = first or joint first author); full list at
+\href{https://behzadhaki.com/publications}{behzadhaki.com/publications}.
+\begin{itemize}
+  \item * Real-Time Fractional Fourier Sound Synthesis and Processing. \textit{Journal of the Audio Engineering Society}, 2026.
+  \item Learned Continuous Synthesis of Quadratic Difference Tone Spectra. \textit{AIMC}, 2026.
+  \item Learning Microrhythm in Uruguayan Candombe using Transformers. \textit{ICMC}, 2025.
+  \item * El Bongosero: A Crowd-sourced Symbolic Dataset of Improvised Hand Percussion Rhythms Paired with Drum Patterns. \textit{ISMIR}, 2024.
+  \item * NeuralMidiFx: A Wrapper Template for Deploying Neural Networks as VST3 Plugins. \textit{AIMC}, 2023.
+  \item * Real-Time Drum Accompaniment Using Transformer Architecture. \textit{AIMC}, 2022.
+\end{itemize}
+
+% ───────────────────────────── Education
+\section{Education}
+\role{PhD, Sound and Music Computing}{Universitat Pompeu Fabra, Barcelona \,—\, Thesis: \textit{Design, Development, and Deployment of Real-Time Drum Accompaniment Systems}}{2020 -- 2024}
+\role{MSc, Sound and Music Computing}{Universitat Pompeu Fabra, Barcelona \,—\, Thesis: sequence-to-sequence (LSTM) generation}{2017 -- 2018}
+\role{BASc, Electrical Engineering}{University of British Columbia, Vancouver \,—\, Specialization in signal processing}{2008 -- 2013}
+
+% ───────────────────────────── Projects
+\section{Selected Open-Source Projects}
+Full list with demos at \href{https://behzadhaki.com/works}{behzadhaki.com/works}.
+\begin{itemize}
+  \item \textbf{GrooveTransformer} (2020--2025): suite of Transformer and VAE generative sequence models, shipped as a
+        real-time desktop plugin and as an embedded hardware module that runs the model on the device.
+  \item \textbf{NeuralMidiFx} (2023): C++ framework for deploying PyTorch models in real-time desktop applications.
+  \item \textbf{Realtime Neural QDTS} (2026, co-developer): real-time neural synthesizer built on the model from
+        the AIMC 2026 paper.
+  \item \textbf{Real-time FRFT} (2026): fractional Fourier transform processing tools, plus a WebAssembly port with
+        embeddable interactive web widgets.
+\end{itemize}
+
+% ───────────────────────────── Service
+\section{Peer Review \& Languages}
+Reviewer for ISMIR (2025), ICMC (2025), NIME (2020, 2024, 2025) and AIMC (2023, 2025).
+Workshop lead, \textit{Deploying Neural Networks as VST3 Plugins}, AIMC 2023 (University of Sussex).\\
+Languages: English (fluent) \,·\, Farsi (fluent) \,·\, Spanish (A2)
+
+\end{document}

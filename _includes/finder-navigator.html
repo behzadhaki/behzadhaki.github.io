@@ -300,14 +300,15 @@
       { title: '+RAIN Film Festival',    sub: 'Barcelona · 2023' }
     ],
     'Skills': [
-      { title: 'Programming',  sub: 'Python · C/C++ · JUCE · PyTorch · Max/MSP · Docker' },
+      { title: 'Programming',  sub: 'Python · C/C++ · JUCE · PyTorch · Max/MSP · Docker · Slurm' },
       { title: 'Hardware',     sub: 'PCB Design · Circuit Design · Eurorack Module Dev.' },
-      { title: 'Data Science', sub: 'Deep Learning · NLP · Dataset Collection & Analysis' },
+      { title: 'Machine Learning', sub: 'Deep Learning · Sequence Modeling · NLP · Neural Audio Codecs · Dataset Collection, Analysis & Visualization' },
       { title: 'Acoustics',    sub: 'EASE · CadnaA · ARTA · Loudspeaker Design' }
     ],
     'Languages': [
       { title: 'English', sub: 'Fluent' },
-      { title: 'Farsi',   sub: 'Fluent' }
+      { title: 'Farsi',   sub: 'Fluent' },
+      { title: 'Spanish', sub: 'Basic (A2)' }
     ]
   };
 
@@ -657,12 +658,16 @@
         '<span class="finder-item__label">All News</span>' +
         redirectArrow('/news/', 'Go to News page') +
         '</div>';
-      wireCol1(function () {
+      var showAllNews = function () {
         setActive(col1, 'all', 'subKey');
         col2.innerHTML = renderNewsList(data.news);
         col3.innerHTML = '';
         wireCol2(data.news, function (item) { showNewsDetail(item); });
-      });
+      };
+      wireCol1(showAllNews);
+      // News has a single sub-section, so open it right away (on load and when News is clicked).
+      // On mobile this only fills the hidden list column; the view stays where it is.
+      showAllNews();
 
     } else if (sectionKey === 'works') {
       col1.innerHTML = renderWorksTypes();

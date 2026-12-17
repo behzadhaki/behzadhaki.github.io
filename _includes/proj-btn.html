@@ -3,7 +3,7 @@
 
 {% if _btn_type == "email" %}
   {% assign _mailto_subject = "RE: " | append: page.title | append: " - Report an Issue" | url_encode | replace: "+", "%20" %}
-  {% assign _btn_url = "mailto:behzad.haki@upf.edu?subject=" | append: _mailto_subject %}
+  {% assign _btn_url = "mailto:haki.behzad@gmail.com?subject=" | append: _mailto_subject %}
 {% else %}
   {% assign _btn_url = include.url %}
 {% endif %}

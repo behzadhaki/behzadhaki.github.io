@@ -1,14 +1,14 @@
 #-------------------------------
 # Site Settings
 title: Behzad Haki
-description: Researcher &amp; Developer · Music Technology · Barcelona
+description: Machine Learning Research Engineer · Generative Models · Real-Time Inference &amp; Deployment · Barcelona
 logo: /assets/img/logo.PNG
 
 #-------------------------------
 # Hero Settings (text-only hero on homepage)
 hero:
   title: Behzad Haki
-  description: Researcher &amp; Developer · Music Technology · Barcelona
+  description: Machine Learning Research Engineer · Generative Models · Real-Time Inference &amp; Deployment · Barcelona
 
 #-------------------------------
 # Author Settings
@@ -89,7 +89,7 @@ social:
 #-------------------------------
 # Contact Settings
 contact:
-  email: behzad.haki@upf.edu
+  email: haki.behzad@gmail.com
   description: It's best to contact me via email.
 
 #-------------------------------
