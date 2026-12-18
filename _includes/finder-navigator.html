@@ -243,12 +243,13 @@
 
   var CV_DATA = {
     'Education': [
-      { title: 'PhD in Sound and Music Computing',   sub: 'Universitat Pompeu Fabra · 2020–2024' },
+      { title: 'PhD in Information and Communication Technologies', sub: 'Universitat Pompeu Fabra · 2019–2024' },
       { title: 'Master in Sound and Music Computing', sub: 'Universitat Pompeu Fabra · 2017–2018' },
       { title: 'BASc in Electrical Engineering',     sub: 'University of British Columbia · 2008–2013' }
     ],
     'Work Experience': [
-      { title: 'Research Engineer',              sub: 'Universitat Pompeu Fabra · 2024–2025' },
+      { title: 'Independent Researcher',         sub: 'With MTG, Universitat Pompeu Fabra · 2026–Present' },
+      { title: 'Research Engineer',              sub: 'Universitat Pompeu Fabra · 2023–2025' },
       { title: 'Acoustic Engineer / Consultant', sub: 'BAP Acoustics, Vancouver · 2014–2019' }
     ],
     'Teaching Experience': [
@@ -300,7 +301,7 @@
       { title: '+RAIN Film Festival',    sub: 'Barcelona · 2023' }
     ],
     'Skills': [
-      { title: 'Programming',  sub: 'Python · C/C++ · JUCE · PyTorch · Max/MSP · Docker · Slurm' },
+      { title: 'Programming',  sub: 'Python · C/C++ · JUCE · PyTorch · Max/MSP · Docker · Slurm · W&B' },
       { title: 'Hardware',     sub: 'PCB Design · Circuit Design · Eurorack Module Dev.' },
       { title: 'Machine Learning', sub: 'Deep Learning · Sequence Modeling · NLP · Neural Audio Codecs · Dataset Collection, Analysis & Visualization' },
       { title: 'Acoustics',    sub: 'EASE · CadnaA · ARTA · Loudspeaker Design' }
@@ -663,6 +664,13 @@
         col2.innerHTML = renderNewsList(data.news);
         col3.innerHTML = '';
         wireCol2(data.news, function (item) { showNewsDetail(item); });
+        // Pre-select the latest news item (list is sorted newest first).
+        // Done directly (not via click) so mobile view doesn't jump to the detail column.
+        var firstNews = col2.querySelector('.finder-list-item[data-idx="0"]');
+        if (firstNews && data.news.length) {
+          firstNews.classList.add('is-active');
+          showNewsDetail(data.news[0]);
+        }
       };
       wireCol1(showAllNews);
       // News has a single sub-section, so open it right away (on load and when News is clicked).

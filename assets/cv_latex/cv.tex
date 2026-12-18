@@ -17,7 +17,7 @@
 
 \section{Overview}
 
-\cvitem{}{Machine learning researcher with a PhD, 14 publications (9 as first or joint first author) and over ten years of engineering experience, working on generative sequence models and real-time inference. My PhD and subsequent research at the Music Technology Group (UPF) focused on designing, training, deploying and evaluating generative models that run in real time, from collecting datasets from thousands of public participants to shipping models as C++ plugins and embedded hardware, through a participatory design process with professional musicians. Before that, I spent five years as an acoustic engineer and consultant, working on environmental noise, room acoustics and loudspeaker and haptic system design.}
+\cvitem{}{Machine learning researcher with a PhD, 14 publications (9 as first or joint first author) and 7+ years of engineering experience, working on generative sequence models and real-time inference. My PhD and subsequent research at the Music Technology Group (UPF) focused on designing, training, deploying and evaluating generative models that run in real time, from collecting datasets from thousands of public participants to shipping models as C++ plugins and embedded hardware, through a participatory design process with professional musicians. I reuse or fine-tune existing models where they fit and build specialized ones where they don't, and integrate both into larger real-time systems. Before that, I spent five years as an acoustic engineer and consultant, working on environmental noise, room acoustics and loudspeaker and haptic system design.}
 
 % _____________________________________
 \section{Education}
@@ -26,7 +26,7 @@
 % My dissertation, \textit{Design, Development, and Deployment of Real-Time Drum Accompaniment Systems}, examines the generation of real-time symbolic drum accompaniments with a focus on live improvisation contexts. Over the course of this research, supervised by Dr. Sergi Jordà, I designed, developed, and evaluated three accompaniment systems of increasing complexity, each built around lightweight generative models optimized for real-time performance. A key aspect of this work was a close collaboration with professional musician Raül Refree, whose ongoing involvement shaped the design requirements and led to a series of live public performances with the developed systems. Beyond the primary systems, this work produced several secondary contributions, including NeuralMidiFx, a wrapper for deploying neural networks as VST plugins, two novel datasets (TapTamDrum and El Bongosero), and an exploration of audio-domain adaptations. A hardware Eurorack version of one of the systems was also designed and deployed.
 % }
 
-\cventry{2020--2024}{PhD in Sound and Music Computing}{\newline Universitat Pompeu Fabra (UPF)}{Barcelona, Spain}{}{
+\cventry{2019--2024}{PhD in Information and Communication Technologies}{\newline Universitat Pompeu Fabra (UPF)}{Barcelona, Spain}{}{
 My dissertation, \textit{Design, Development, and Deployment of Real-Time Drum Accompaniment Systems}, examines the generation of real-time symbolic drum accompaniments with a focus on live improvisation contexts. The work began with an autoregressive Transformer-XL model for long-term generation; because it was too slow for live use, I designed a compact, tokenization-free sequence representation and non-autoregressive Transformer models that generate in real time. Over the course of this research, supervised by Dr. Sergi Jordà, I designed, developed, and evaluated three accompaniment systems of increasing complexity, each built around lightweight generative models optimized for real-time performance. Each system was evaluated using a combination of objective measures --- including computational performance benchmarks, model quality analyses (generation diversity, interpolation quality, and rhythmic characteristics) --- and qualitative evaluations through structured sessions with professional musician Raül Refree, whose iterative feedback directly shaped subsequent system designs, ultimately leading to a series of live public performances with the developed systems. Beyond the primary systems, this work produced several secondary contributions, including NeuralMidiFx, a wrapper for deploying neural networks as VST plugins, two novel datasets (TapTamDrum and El Bongosero), and an exploration of audio-domain adaptations. A hardware Eurorack version of one of the systems was also designed and deployed.
 }
 
@@ -56,13 +56,13 @@ my final year.
 
 % _____________________________________
 \section{Skills}
-\cvitem{Machine Learning}{PyTorch, TensorFlow, Transformers (autoregressive and encoder-based), VAEs and autoencoders, generative sequence modeling, sequence representation and tokenization design, neural audio codecs, evaluation of generative models (objective metrics, user studies, participatory design), dataset design, collection and curation, data analysis, visualization and inspection.}
+\cvitem{Machine Learning}{PyTorch, TensorFlow, Transformers (autoregressive and encoder-based), VAEs and autoencoders, generative sequence modeling, sequence representation and tokenization design, neural audio codecs, fine-tuning and integration of pretrained models, evaluation of generative models (objective metrics, user studies, participatory design), experiment tracking and monitoring (Weights \& Biases), dataset design, collection, curation and augmentation, data analysis (pandas), visualization and inspection.}
 \cvitem{}{}
 
-\cvitem{Deployment}{C/C++, Python, TorchScript/LibTorch, ONNX, inference optimization under latency and compute limits, real-time and multi-threaded inference, parallel GPU training and hyperparameter sweeps on HPC clusters (Slurm), JUCE (VST3/AU plugins), WebAssembly, Docker, Linux, Git, software testing.}
+\cvitem{Deployment}{C/C++, Python, TorchScript/LibTorch, ONNX, inference optimization under latency and compute limits, real-time and multi-threaded inference, parallel GPU training and hyperparameter sweeps on HPC clusters (Slurm, W\&B Sweeps), JUCE (VST3/AU plugins), WebAssembly, Docker, Linux, Git, software testing.}
 \cvitem{}{}
 
-\cvitem{Signal Processing}{DSP, time--frequency analysis (FFT, fractional Fourier transform), audio feature extraction, Essentia, MATLAB, Max/MSP, Pure Data.}
+\cvitem{Signal Processing}{DSP, time--frequency analysis, audio feature extraction, Essentia, librosa, torchaudio, soundfile, ffmpeg, MATLAB, Max/MSP, Pure Data.}
 \cvitem{}{}
 
 \cvitem{Hardware}{Circuit design, PCB design and manufacturing, testing, Eurorack module development.}
@@ -77,36 +77,42 @@ my final year.
 
 \section{Work Experience}
 
-\cventry{Feb--Aug 2026}{Independent Researcher}{In collaboration with the Music Technology Group, Universitat Pompeu Fabra}{Barcelona, Spain}{}{
-• Continued research with MTG colleagues after my contract ended; completed and published two papers (Journal of the Audio Engineering Society 2026 and AIMC 2026)
+\cventry{Jan 2026--Present}{Independent Researcher}{In collaboration with the Music Technology Group, Universitat Pompeu Fabra}{Barcelona, Spain}{}{
+• Continuing research with MTG colleagues
+\newline • Co-led a real-time sound synthesis and processing framework based on a low-latency approximation of the fractional Fourier transform, introducing five new processing techniques (Journal of the Audio Engineering Society, 2026)
+\newline • Released the framework with Esteban Gutiérrez as open-source real-time devices for Max and Max for Live, ported it to WebAssembly, and built interactive browser widgets and a tutorial on sound synthesis with it
+\newline • Contributed to the design, training and evaluation of an autoencoder-style neural network that learns a continuous inverse of a nonlinear signal mapping, replacing stochastic, discontinuous numerical solvers with a smooth, controllable model (AIMC 2026); led its deployment and benchmarking, including a real-time Max and Max for Live synthesizer
+\newline • Developing real-time generative tools on neural audio codecs (EnCodec, SNAC), with v1 releases planned for early 2027: \href{https://github.com/behzadhaki/RT_EnCodec}{RT\_EnCodec}, a streaming, ONNX-exportable port of EnCodec verified bit-exact against the original; real-time Max externals for EnCodec and SNAC on ONNX Runtime; and in-browser experiments in latent-space interpolation, dynamics transfer, SVD-based manipulation, granular synthesis by navigating maps of codec frames, and rhythm-based generation, exploring speech re-synthesis driven by rhythmic prompts
+\newline • Developing a physical-modeling web app for designing organ pipes for manufacturing, also playable in real time for performance, with release planned for early 2027 \href{https://www.youtube.com/watch?v=h2koCbGyqkg}{(demo)}
 }
 \cventry{}{}{}{}{}{}
 
-\cventry{2024--Jan 2026}{Research Engineer}{Music Technology Group, Universitat Pompeu Fabra}{Barcelona, Spain}{}{
-• Co-developed an autoencoder-style neural network that learns a continuous inverse of a nonlinear signal mapping, replacing stochastic, discontinuous numerical solvers with a smooth, controllable model that runs in real time (AIMC 2026)
-\newline • Co-led (joint first author) a real-time sound synthesis and processing framework based on a low-latency approximation of the fractional Fourier transform, introducing five new processing techniques (Journal of the Audio Engineering Society, 2026)
-\newline • Co-supervised a project training Transformer models to reproduce expressive timing and dynamics from annotated drum performances (ICMC 2025), and deployed the model as a VST/AU plugin
-\newline • Co-led (joint first author) the adaptation of a deployed generative system to a live pipe-organ concert at Palau Güell (NIME 2025)
-\newline • Turned research prototypes into packaged, ready-to-use applications for music production, and maintained and released open-source tools from the Music Technology Group
-\newline • Led research projects with master's and PhD students on interactive sound systems
-\newline • Designed interactive sound installations for the general public, and ran experiments that collected crowd-sourced, open datasets from public participants
-\newline • Collaborated with artists on designing and staging live performances with interactive generative systems
+\cventry{Nov 2023--Dec 2025}{Research Engineer}{Music Technology Group, Universitat Pompeu Fabra}{Barcelona, Spain}{}{
+• Designed, built and launched MTG Toolbox (\url{https://mtg.github.io/mtg-toolbox/}, 2025), the group's public platform for sharing its research with musicians, producers and hobbyists as free, ready-to-use tools: plugins, Max and Pure Data devices, web apps, open hardware, datasets and learning resources
+\newline • Packaged, released and maintained tools developed by me and other MTG researchers: trained and adapted models, ported them for real-time or offline use (VST3/AU plugins, Max/Pd externals, web apps), and prepared demos and documentation for non-specialist users
+\newline • Ran crowd-sourced data collection through El Bongosero, an interactive installation in CCCB Barcelona's six-month AI exhibition (Oct 2023 -- Mar 2024): 6,035 improvised rhythms from 3,184 participants of varying musical expertise, released as an open symbolic dataset with expressive timing, dynamics and expertise labels (ISMIR 2024)
+\newline • Continued research on real-time rhythm generation and expressive performance: deployed a generative drum sequencer on embedded hardware as a Eurorack module (NIME 2024), and co-supervised Transformer models of microtiming and dynamics in Uruguayan candombe drumming (ICMC 2025; ISMIR 2024 late-breaking demo), deploying the model as a VST/AU plugin
+\newline • Explored how narrowly designed generative systems can be repurposed for new settings: adapted a rhythm-accompaniment system to a live pipe-organ concert with Raül Refree at Palau Güell and analyzed its behavior outside its training conditions (NIME 2025), and studied how one system came to serve as an accompaniment generator, a hardware sequencer and a driver for harmonic accompaniment across artistic contexts (AIMC 2025)
+\newline • Provided research and technical support and co-supervision to master's and PhD students
+\newline • Staged the research in public: live shows with Raül Refree at CCCB (Feb 2024) and Palau Güell (Nov 2024), and the +RAIN Film Festival (Jun 2025)
 }
 \cventry{}{}{}{}{}{}
 
-\cventry{2020--2024}{PhD Researcher}{Music Technology Group, Universitat Pompeu Fabra}{Barcelona, Spain}{}{
+\cventry{Nov 2019--Nov 2023}{PhD Researcher}{Music Technology Group, Universitat Pompeu Fabra}{Barcelona, Spain}{}{
 • Showed that an autoregressive Transformer-XL model (NIME 2021) was too slow for live use, then designed a compact, tokenization-free sequence representation and non-autoregressive Transformer models that generate in real time
 \newline • Designed, trained and deployed three generative systems of increasing complexity (Transformer encoder, then VAE) for real-time accompaniment, sized for low-latency CPU inference
-\newline • Built two open datasets: 6,000+ sessions from 3,000+ participants through a six-month public installation at CCCB Barcelona (El Bongosero, ISMIR 2024), and 1,116 expert-performed patterns (TapTamDrum, ISMIR 2023)
+\newline • Created TapTamDrum, an open dataset of 1,116 expert-performed two-hand reductions of complex drum patterns (ISMIR 2023), and repurposed existing datasets for new tasks through task-specific curation and augmentation
 \newline • Built NeuralMidiFx, an open-source C++/JUCE framework that deploys PyTorch models (via TorchScript) as VST3 plugins with multi-threaded inference
 \newline • Evaluated each system with objective metrics (latency benchmarks, generation diversity, latent-space interpolation) and structured sessions with a professional musician as design partner
 \newline • Co-developed an embedded hardware version (Eurorack module) that runs the generative model on the device, including the circuit and PCB design
-\newline • Taught four undergraduate and master's courses and co-supervised 12 master's and 3 undergraduate theses
+\newline • Taught undergraduate and master's courses (2019--2023), and co-supervised master's and undergraduate theses
 }
 \cventry{}{}{}{}{}{}
 
 \cventry{2014--2019}{Acoustic Engineer/Consultant}{BAP Acoustics}{Vancouver, Canada}{}{
-• Conducted noise and vibration measurements
+• Conducted environmental noise studies
+\newline • Conducted speech intelligibility studies
+\newline • Conducted noise and vibration measurements
 \newline • Modeled and simulated noise emissions from existing and proposed future noise sources
 \newline • Conducted room acoustic measurements
 \newline • Modeled and simulated acoustics of indoor spaces

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Journal paper published in JAES: Real-Time Fractional Fourier Sound Synthesis and Processing"
-date: 2026-10-01 12:00:00-0400
+date: 2026-10-15 12:00:00-0400
 inline: false
 ---
 

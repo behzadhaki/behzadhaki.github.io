@@ -1,13 +1,12 @@
 % Audio-focused resume (audio / music ML roles). General variant: resume.tex.
 % Single column, no tables or graphics, so applicant-tracking systems can parse it.
 % Compile with:  pdflatex resume_audio.tex
-\documentclass[10.5pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage{cmap}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\renewcommand{\familydefault}{\sfdefault}
-\usepackage[margin=1.7cm,top=1.4cm,bottom=1.4cm]{geometry}
+\usepackage[margin=1.5cm,top=1.2cm,bottom=1.2cm]{geometry}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
@@ -18,140 +17,151 @@
 \definecolor{accent}{HTML}{1F3A5F}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlist[itemize]{leftmargin=1.2em,itemsep=1.5pt,topsep=2pt,parsep=0pt,label=\textbullet}
-\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{}[\vspace{-0.5ex}\color{accent}\rule{\linewidth}{0.6pt}]
-\titlespacing*{\section}{0pt}{9pt}{4pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt,label={\normalsize\textbullet}}
+\titleformat{\section}{\large\scshape\raggedright}{}{0em}{}[\vspace{-0.6ex}\titlerule\global\firstentrytrue\prevdepth=0pt]
+\titlespacing*{\section}{0pt}{13pt}{2.7pt}
 
-% \role{Title}{Organization, City}{Dates}
-\newcommand{\role}[3]{\textbf{#1} \hfill #3\\ \textit{#2}\par\vspace{1pt}}
+% \entry{Organization}{Location}{Role or degree}{Dates}
+\newif\iffirstentry
+\newcommand{\entry}[4]{\par\iffirstentry\global\firstentryfalse\else\vspace{6pt}\fi\textbf{#1} \hfill #2\\ \textit{#3} \hfill \textit{#4}\par\vspace{1pt}}
 
 \begin{document}
 
 % ───────────────────────────── Header
 \begin{center}
-{\LARGE\bfseries Behzad Haki}\\[3pt]
-{\large Machine Learning Researcher \,·\, Audio \& Music AI \,·\, Real-Time Generative Models}\\[4pt]
-Barcelona, Spain / Vancouver, Canada \,|\, +34 684 306 775 \,|\, +1 (778) 386 1367\\
+{\LARGE\bfseries Behzad Haki\par}
+\vspace{5pt}
+{\large Machine Learning Researcher \,·\, Audio \& Music AI \,·\, Real-Time Generative Models\par}
+\vspace{5pt}
+{\small Barcelona, Spain / Vancouver, Canada \,|\, +34 684 306 775 \,|\, +1 (778) 386 1367\\[2pt]
 \href{mailto:haki.behzad@gmail.com}{haki.behzad@gmail.com} \,|\,
 \href{https://behzadhaki.com}{behzadhaki.com} \,|\,
 \href{https://github.com/behzadhaki}{github.com/behzadhaki} \,|\,
-\href{https://www.linkedin.com/in/behzad-haki-141bb18b}{linkedin.com/in/behzad-haki-141bb18b}\\[2pt]
-\textit{Canadian citizen \,·\, EU long-term resident (Spain) \,—\, no sponsorship required in Canada or Spain}
+\href{https://www.linkedin.com/in/behzad-haki-141bb18b}{linkedin.com/in/behzad-haki-141bb18b}\par}
+\vspace{4pt}
+{\small\itshape Authorized to work in Canada and Spain \,—\, no sponsorship required\par}
 \end{center}
 
 % ───────────────────────────── Summary
 \section{Summary}
-Machine learning researcher in audio and music, with a PhD, 14 publications (9 as first or joint first author) and
-over ten years of engineering experience. I own projects end to end: collecting and curating datasets, designing
-representations, training Transformer, VAE and autoencoder models in PyTorch, and shipping them as real-time
-C++ plugins and embedded hardware. I work in both the audio and symbolic (MIDI) domains, and I build with
+Machine learning researcher in audio and music, with a PhD and 7+ years of engineering experience. I own projects end to end: collecting and curating datasets,
+designing representations, designing and developing model architectures in PyTorch, training them, and shipping them as
+real-time C++ plugins and embedded hardware. I reuse or fine-tune existing models where they fit and build specialized ones where they don't, and integrate both into larger real-time systems. I work in both the audio and symbolic (MIDI) domains, and I build with
 musicians through participatory design, so the tools I ship are shaped by the people who play them. Background
 in electrical engineering, DSP and acoustics, including five years as an acoustic engineering consultant.
-
-% ───────────────────────────── Skills
-\section{Skills}
-\textbf{Machine learning:} PyTorch, TensorFlow, Transformers (autoregressive and non-autoregressive), VAEs and
-autoencoders, generative sequence modeling, symbolic music generation, audio-to-symbolic models, representation
-and tokenization design, neural audio codecs, evaluation (objective metrics, listening and user studies)\\
-\textbf{Data:} dataset design, crowd-sourced data collection, expert annotation, curation, analysis, visualization and inspection\\
-\textbf{Deployment \& engineering:} Python, C/C++, TorchScript/LibTorch, ONNX, real-time multi-threaded inference,
-parallel GPU training and hyperparameter sweeps on HPC clusters (Slurm), JUCE (VST3/AU), WebAssembly, Docker, Linux, Git, testing\\
-\textbf{Audio \& signal processing:} DSP, time–frequency analysis (FFT, fractional Fourier transform), audio feature
-extraction, MIR, sound synthesis, MATLAB, Max/MSP, Pure Data\\
-\textbf{Hardware:} circuit and PCB design, Eurorack module development, embedded deployment
 
 % ───────────────────────────── Experience
 \section{Experience}
 
-\role{Independent Researcher}{In collaboration with the Music Technology Group, Universitat Pompeu Fabra (UPF), Barcelona}{Feb 2026 -- Aug 2026}
+\entry{Independent Research}{Barcelona, Spain}{Independent Researcher -- in collaboration with the Music Technology Group, UPF}{Jan 2026 -- Present}
 \begin{itemize}
-  \item Continued research with MTG colleagues after my contract ended; completed and published two papers
-        (\textit{Journal of the Audio Engineering Society} 2026 and AIMC 2026, both described below).
+  \item Co-led a real-time sound synthesis and processing framework based on a low-latency fractional Fourier
+        transform, released as Max/Max for Live devices and WebAssembly widgets.
+  \item Led deployment and benchmarking of a neural synthesizer that replaces numerical solvers with a real-time
+        model.
+  \item Developing real-time generative tools on neural audio codecs (EnCodec, SNAC): a streaming ONNX port
+        (\href{https://github.com/behzadhaki/RT_EnCodec}{link}), Max externals, and experiments in granular and rhythm-based generation; v1 releases planned
+        for early 2027.
+  \item Developing a physical-modeling web app for organ-pipe design, manufacturing and real-time performance;
+        release planned for early 2027 \href{https://www.youtube.com/watch?v=h2koCbGyqkg}{(demo)}.
 \end{itemize}
 
-\role{Research Engineer}{Music Technology Group, Universitat Pompeu Fabra (UPF), Barcelona}{2024 -- Jan 2026}
+\entry{Music Technology Group, Universitat Pompeu Fabra}{Barcelona, Spain}{Research Engineer}{Nov 2023 -- Dec 2025}
 \begin{itemize}
-  \item Co-developed an autoencoder-style neural network that learns a continuous inverse of the distortion mapping
-        behind quadratic difference tones, replacing stochastic numerical solvers with a smooth, controllable
-        synthesizer that runs in real time in Max (AIMC 2026).
-  \item Co-led (joint first author) a real-time sound synthesis and processing framework built on a low-latency
-        approximation of the fractional Fourier transform, introducing five new processing techniques; released as
-        Max for Live devices and a WebAssembly library (\textit{Journal of the Audio Engineering Society}, 2026).
-  \item Co-supervised a project training Transformer models to reproduce microtiming and dynamics of Uruguayan
-        candombe drumming (ICMC 2025); then deployed the model myself as a VST/AU plugin (HumanizeCandombe).
-  \item Co-led (joint first author) the adaptation of a deployed generative system to a live pipe-organ concert with
-        Raül Refree at Palau Güell, and analyzed how it behaved outside its training conditions (NIME 2025).
-  \item Turned research prototypes into packaged plugins and devices, and maintained and released the group's
-        open-source tools (including Freesound Rack). Led projects with three master's students and one PhD candidate.
+  \item Built and launched MTG Toolbox (\href{https://mtg.github.io/mtg-toolbox/}{mtg.github.io/mtg-toolbox}), the group's public platform of free,
+        ready-to-use research tools for musicians, producers and hobbyists.
+  \item Packaged and maintained research tools from me and colleagues as VST3/AU plugins, Max/Pd externals and web
+        apps, covering model training, porting and documentation.
+  \item Ran crowd-sourced data collection through a six-month public installation: 6,035 rhythms from 3,184
+        participants.
+  \item Repurposed narrowly designed generative systems for new settings, including embedded hardware
+        and live pipe-organ performance.
+  \item Provided research and technical support and co-supervision to master's and PhD students;
+        one project modeled candombe microtiming with Transformers, which I deployed as a plugin.
 \end{itemize}
 
-\role{PhD Researcher}{Music Technology Group, Universitat Pompeu Fabra (UPF), Barcelona}{2020 -- 2024}
+\entry{Music Technology Group, Universitat Pompeu Fabra}{Barcelona, Spain}{PhD Researcher}{Nov 2019 -- Nov 2023}
 \begin{itemize}
-  \item Owned the full pipeline for three real-time drum accompaniment systems of increasing complexity, from data
-        collection and model design through training, evaluation and deployment.
-  \item Showed that an autoregressive Transformer-XL model (NIME 2021) was too slow for live use, then designed a
-        compact, tokenization-free representation and non-autoregressive Transformer and VAE models that generate
-        in real time on CPU.
-  \item Worked in both domains: symbolic-to-symbolic models driven by MIDI, and audio-to-symbolic models that complete
-        audio drum loops from a reduced spectral representation (NIME 2023).
-  \item Ran a multi-year participatory design process with professional musician Raül Refree as design partner:
-        structured evaluation sessions shaped each new system, leading to live public concerts (CCCB 2024,
-        Palau Güell 2024). Also ran a studio evaluation with the duo Desert.
-  \item Built two open datasets: \textbf{6,000+ improvisations from 3,000+ participants} collected through a six-month
-        interactive installation at CCCB Barcelona (El Bongosero, ISMIR 2024), and 1,116 drummer-performed
-        dualizations (TapTamDrum, ISMIR 2023).
-  \item Built \textbf{NeuralMidiFx}, an open-source C++/JUCE framework that deploys PyTorch models (via TorchScript)
-        as VST3 plugins with multi-threaded inference; ran a hands-on workshop for it at AIMC 2023.
-  \item Co-developed the GrooveTransformer Eurorack module, which runs the VAE on the device, including the
-        circuit and PCB design; shown at Sónar+D 2023.
-  \item Taught four courses (Python programming, computer organization, generative models for music) and
-        co-supervised 12 master's and 3 undergraduate theses.
+  \item Owned the full pipeline for three real-time drum accompaniment systems, from data collection to deployment.
+  \item Designed and compared representation strategies for audio and symbolic data, enabling efficient modeling for \mbox{real-time} generation.
+  \item Worked in both domains: MIDI-driven models, and audio-to-symbolic models that complete audio drum loops.
+  \item Co-designed the systems with a professional musician over several years, leading to live concerts at CCCB
+        and Palau Güell (2024).
+  \item Built NeuralMidiFx, an open-source C++/JUCE framework that deploys PyTorch models as VST3 plugins.
+  \item Created TapTamDrum, an open dataset of 1,116 drummer-performed pattern reductions, and repurposed existing
+        datasets for new tasks through task-specific curation and augmentation.
+  \item Co-developed the GrooveTransformer Eurorack module, which runs the model on the device.
 \end{itemize}
 
-\role{Acoustic Engineer / Consultant}{BAP Acoustics, Vancouver}{2014 -- 2019}
+\entry{BAP Acoustics}{Vancouver, Canada}{Acoustic Engineer / Consultant}{2014 -- 2019}
 \begin{itemize}
-  \item Built simulation models of environmental noise and room acoustics from field measurements.
-  \item Designed loudspeaker and haptic vibration systems for amusement-park ride simulators, including
-        loudspeaker modeling, enclosure and crossover design.
-  \item Developed in-house software that implements acoustic standards, and analyzed railway noise measurements.
+  \item Conducted environmental noise and vibration studies: field measurements, and modeling and simulation of noise
+        emissions from existing and proposed sources, including railway noise monitoring for track corrugation.
+  \item Conducted room acoustics and speech intelligibility studies: measurements, and modeling and simulation of
+        indoor spaces and outdoor public warning systems.
+  \item Designed loudspeaker cabinets and crossovers from driver simulations based on electrical and acoustical
+        measurements, and loudspeaker and haptic vibration systems for amusement-park ride simulators.
+  \item Developed specialized software implementing acoustic standards, and wrote technical memorandums and reports.
 \end{itemize}
 
-% ───────────────────────────── Publications
-\section{Selected Publications}
-14 publications at JAES, ISMIR, NIME, ICMC and AIMC (* = first or joint first author); full list at
-\href{https://behzadhaki.com/publications}{behzadhaki.com/publications}.
-\begin{itemize}
-  \item * Real-Time Fractional Fourier Sound Synthesis and Processing. \textit{Journal of the Audio Engineering Society}, 2026.
-  \item Learned Continuous Synthesis of Quadratic Difference Tone Spectra. \textit{AIMC}, 2026.
-  \item * Repurposing a Rhythm Accompaniment System for Pipe Organ Performance. \textit{NIME}, 2025.
-  \item * El Bongosero: A Crowd-sourced Symbolic Dataset of Improvised Hand Percussion Rhythms Paired with Drum Patterns. \textit{ISMIR}, 2024.
-  \item * NeuralMidiFx: A Wrapper Template for Deploying Neural Networks as VST3 Plugins. \textit{AIMC}, 2023.
-  \item * Completing Audio Drum Loops with Symbolic Drum Suggestions. \textit{NIME}, 2023.
-\end{itemize}
+% ───────────────────────────── Skills
+\section{Skills}
+\textbf{Machine Learning:} PyTorch, TensorFlow, Transformers (autoregressive and encoder-based), VAEs and autoencoders, generative sequence modeling, sequence representation and tokenization design, neural audio codecs, fine-tuning and integration of pretrained models, evaluation of generative models (objective metrics, user studies, participatory design), experiment tracking and monitoring (Weights \& Biases), dataset design, collection, curation and augmentation, data analysis (pandas), visualization and inspection\\
+\textbf{Deployment:} C/C++, Python, TorchScript/LibTorch, ONNX, inference optimization under latency and compute limits, real-time and multi-threaded inference, parallel GPU training and hyperparameter sweeps on HPC clusters (Slurm, W\&B Sweeps), JUCE (VST3/AU plugins), WebAssembly, Docker, Linux, Git, software testing\\
+\textbf{Signal Processing:} DSP, time--frequency analysis, audio feature extraction, Essentia, librosa, torchaudio, soundfile, ffmpeg, MATLAB, Max/MSP, Pure Data\\
+\textbf{Hardware:} Circuit design, PCB design and manufacturing, testing, Eurorack module development\\
+\textbf{Acoustics:} EASE, CadnaA, ARTA, winMLS, LEAP EnclosureShop and CrossoverShop
 
 % ───────────────────────────── Education
 \section{Education}
-\role{PhD, Sound and Music Computing}{Universitat Pompeu Fabra, Barcelona \,—\, Thesis: \textit{Design, Development, and Deployment of Real-Time Drum Accompaniment Systems}}{2020 -- 2024}
-\role{MSc, Sound and Music Computing}{Universitat Pompeu Fabra, Barcelona \,—\, Thesis: sequence-to-sequence (LSTM) bassline generation}{2017 -- 2018}
-\role{BASc, Electrical Engineering}{University of British Columbia, Vancouver \,—\, Specialization in DSP and acoustics}{2008 -- 2013}
+\entry{Universitat Pompeu Fabra}{Barcelona, Spain}{PhD in Information and Communication Technologies}{2019 -- 2024}
+\entry{Universitat Pompeu Fabra}{Barcelona, Spain}{MSc in Sound and Music Computing}{2017 -- 2018}
+\entry{University of British Columbia}{Vancouver, Canada}{BASc in Electrical Engineering, specialization in DSP and acoustics}{2008 -- 2013}
+
+% ───────────────────────────── Publications
+\section{Latest Publications}
+14 publications at JAES, ISMIR, NIME, ICMC and AIMC; full list at
+\href{https://behzadhaki.com/publications}{behzadhaki.com/publications}.\par
+{\small
+\begin{itemize}
+  \item Real-Time Fractional Fourier Sound Synthesis and Processing. \textit{Journal of the Audio Engineering Society}, 2026.
+  \item Learned Continuous Synthesis of Quadratic Difference Tone Spectra. \textit{AIMC}, 2026.
+  \item Exploring Situated Stabilities of a Rhythm Generation System Through Variational Cross-Examination. \textit{AIMC}, 2025.
+  \item Repurposing a Rhythm Accompaniment System for Pipe Organ Performance. \textit{NIME}, 2025.
+  \item El Bongosero: A Crowd-sourced Symbolic Dataset of Improvised Hand Percussion Rhythms. \textit{ISMIR}, 2024.
+  \item Design, Development, and Deployment of Real-Time Drum Accompaniment Systems. \textit{PhD thesis}, 2024.
+\end{itemize}
+}
 
 % ───────────────────────────── Projects
 \section{Selected Open-Source Projects}
-Full list with demos at \href{https://behzadhaki.com/works}{behzadhaki.com/works}.
+Project names link to code or project pages; full list with demos at \href{https://behzadhaki.com/works}{behzadhaki.com/works}.
 \begin{itemize}
-  \item \textbf{GrooveTransformer VST} (2025) and \textbf{Eurorack module} (2023--2025): real-time generative rhythm
+  \item \textbf{\href{https://behzadhaki.com/works/max/frft/}{Real-Time FRFT}} (2026): fractional Fourier transform devices for Max
+        and Max for Live, with WebAssembly versions that run in the browser.
+  \item \textbf{\href{https://behzadhaki.com/MaxPdOnnXTemplateGenerator/}{Max ONNX Template Generator}} (2026): web tool that
+        generates multi-threaded C++ Max externals with ONNX Runtime inference and audio input/output.
+  \item \textbf{\href{https://behzadhaki.com/works/plugins/groove-transformer/}{GrooveTransformer VST}} (2025) and
+        \textbf{\href{https://behzadhaki.com/works/hardware/groove-transformer-eurorack/}{Eurorack module}} (2023--2025): real-time generative rhythm
         sequencer driven by live MIDI or audio input, as a plugin and as hardware.
-  \item \textbf{HumanizeCandombe VST} (2025): adds learned candombe microtiming and dynamics to quantized MIDI.
-  \item \textbf{Realtime Neural QDTS} (2026, co-developer) and \textbf{Real-time FRFT} (2026): Max and Max for Live
-        devices for neural and fractional-Fourier sound synthesis, plus embeddable WebAssembly web widgets.
-  \item \textbf{Freesound Rack} (2025): VST, AU and standalone plugin that searches and loads Freesound sounds
+  \item \textbf{\href{https://behzadhaki.com/works/plugins/humanize-candombe-vst/}{HumanizeCandombe VST}} (2025): adds learned candombe microtiming and dynamics to quantized MIDI.
+  \item \textbf{\href{https://behzadhaki.com/works/plugins/freesound-rack/}{Freesound Rack}} (2025): VST, AU and standalone plugin that searches and loads Freesound sounds
         through its web API.
+  \item \textbf{\href{https://behzadhaki.com/works/frameworks/neural-midi-fx/}{NeuralMidiFx}} (2023): C++/JUCE framework for deploying PyTorch models as VST3 plugins.
+  \item \textbf{\href{https://github.com/behzadhaki/GrooveTransformer/tree/main/documentation/Chapter1B_HVO_Sequence}{hvo\_sequence}} and
+        \textbf{\href{https://github.com/behzadhaki/GrooveTransformer/blob/main/documentation/chapter3_Evaluator/3_multiseteval_demo.md}{GrooveEvaluator}} (2021--2022): Python libraries for representing
+        symbolic drum data and evaluating generative models against reference datasets.
 \end{itemize}
 
-% ───────────────────────────── Service
-\section{Peer Review \& Languages}
-Reviewer for ISMIR (2025), ICMC (2025), NIME (2020, 2024, 2025) and AIMC (2023, 2025).
-Workshop lead, \textit{Deploying Neural Networks as VST3 Plugins}, AIMC 2023 (University of Sussex).\\
-Languages: English (fluent) \,·\, Farsi (fluent) \,·\, Spanish (A2)
+% ───────────────────────────── Teaching & Mentoring
+\section{Teaching \& Mentoring}
+\begin{itemize}
+  \item \textbf{Teaching}: undergraduate and master's courses in engineering and music computing (2019--2023).
+  \item \textbf{Supervision}: co-supervised 12 master's and 3 undergraduate theses, and 1 PhD candidate (2019--2025).
+  \item \textbf{Reviewer}: ISMIR (2025), ICMC (2025), NIME (2020, 2024, 2025), AIMC (2023, 2025).
+  \item \textbf{Workshop lead}: \textit{Deploying Neural Networks as VST3 Plugins}, AIMC 2023 (University of Sussex).
+\end{itemize}
+\section{Languages}
+English (fluent) \,·\, Farsi (fluent) \,·\, Spanish (A2)
 
 \end{document}

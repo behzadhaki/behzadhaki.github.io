@@ -40,7 +40,7 @@ education:
       research: [Multimodal Interaction, NIME, ML, Generative Music, MIR, DSP]
       software: [Python, Keras, Tensorflow, Pure Data]
 
-  - title: PhD · Sound & Music Computing
+  - title: PhD · Information & Communication Technologies
     org: UPF (MTG) · Barcelona
     left: 50.29
     width: 38.17
@@ -69,6 +69,7 @@ skills:
       - ONNX/ORT
       - Docker
       - Slurm/HPC
+      - Weights & Biases
 
   - label: Sound & Music Technology
     topics:
