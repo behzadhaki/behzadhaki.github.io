@@ -83,6 +83,7 @@ sections:
 # Footer Social Links
 social:
   - { icon: "fa-brands fa-github", name: "GitHub", link: "https://github.com/behzadhaki" }
+  - { icon: "fa-brands fa-linkedin", name: "LinkedIn", link: "https://www.linkedin.com/in/behzad-haki/" }
   - { icon: "ai ai-orcid", name: "ORCID", link: "https://orcid.org/0000-0002-8390-8190" }
   - { icon: "ai ai-researchgate", name: "ResearchGate", link: "https://www.researchgate.net/profile/behzad-haki" }
 
