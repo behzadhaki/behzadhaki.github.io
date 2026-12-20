@@ -292,8 +292,8 @@ Acoustics Online Blog. May, 2015. [https://bapacoustics.com/good-communication-i
     <span class="news-card__title">Languages</span>
   </summary>
   <div class="news-card__body" style="padding-top:0.5rem;">
-<div style="padding:0.55rem 0; border-bottom:1px solid var(--cv-row-border, rgba(255,255,255,0.05));display:flex;justify-content:space-between;"><span><span style="font-weight:600; font-size:0.88rem; color:var(--cv-ttl, rgba(238,238,238,0.9));">English:</span> <span style="font-size:0.82rem;color:rgba(238,238,238,0.7);">Fluent</span></span></div>
-<div style="padding:0.55rem 0; border-bottom:1px solid var(--cv-row-border, rgba(255,255,255,0.05));display:flex;justify-content:space-between;"><span><span style="font-weight:600; font-size:0.88rem; color:var(--cv-ttl, rgba(238,238,238,0.9));">Farsi:</span> <span style="font-size:0.82rem;color:rgba(238,238,238,0.7);">Fluent</span></span></div>
-<div style="padding:0.55rem 0; border-bottom:1px solid var(--cv-row-border, rgba(255,255,255,0.05));display:flex;justify-content:space-between;"><span><span style="font-weight:600; font-size:0.88rem; color:var(--cv-ttl, rgba(238,238,238,0.9));">Spanish:</span> <span style="font-size:0.82rem;color:rgba(238,238,238,0.7);">A2</span></span></div>
+<div style="padding:0.55rem 0; border-bottom:1px solid var(--cv-row-border, rgba(255,255,255,0.05));display:flex;justify-content:space-between;"><span><span style="font-weight:600; font-size:0.88rem; color:var(--cv-ttl, rgba(238,238,238,0.9));">English:</span> <span style="font-size:0.82rem;color:var(--cv-desc, rgba(238,238,238,0.7));">Fluent</span></span></div>
+<div style="padding:0.55rem 0; border-bottom:1px solid var(--cv-row-border, rgba(255,255,255,0.05));display:flex;justify-content:space-between;"><span><span style="font-weight:600; font-size:0.88rem; color:var(--cv-ttl, rgba(238,238,238,0.9));">Farsi:</span> <span style="font-size:0.82rem;color:var(--cv-desc, rgba(238,238,238,0.7));">Fluent</span></span></div>
+<div style="padding:0.55rem 0; border-bottom:1px solid var(--cv-row-border, rgba(255,255,255,0.05));display:flex;justify-content:space-between;"><span><span style="font-weight:600; font-size:0.88rem; color:var(--cv-ttl, rgba(238,238,238,0.9));">Spanish:</span> <span style="font-size:0.82rem;color:var(--cv-desc, rgba(238,238,238,0.7));">A2</span></span></div>
   </div>
 </details>

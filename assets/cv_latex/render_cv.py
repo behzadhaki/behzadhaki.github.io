@@ -553,7 +553,7 @@ def cvitemwithcomment_html(entry: dict) -> str:
              if cmt else "")
     return (f'<div style="{_ROW}display:flex;justify-content:space-between;">'
             f'<span><span style="{_TTL}">{key}:</span> '
-            f'<span style="font-size:0.82rem;color:rgba(238,238,238,0.7);">{val}</span></span>'
+            f'<span style="font-size:0.82rem;color:var(--cv-desc, rgba(238,238,238,0.7));">{val}</span></span>'
             f'{right}</div>\n')
 
 
