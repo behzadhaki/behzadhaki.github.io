@@ -29,12 +29,12 @@ CV_TEX   = HERE / "cv.tex"
 BIB_FILE = HERE / "publications.bib"
 PDF_OUT  = REPO / "assets" / "pdf" / "CV_Behzad.pdf"
 RESUME_TEX = HERE / "resume.tex"
-RESUME_OUT = REPO / "assets" / "pdf" / "Resume_Behzad.pdf"
+RESUME_OUT = REPO / "assets" / "pdf" / "Resume_Behzad_WithSummary.pdf"
 RESUME_AUDIO_TEX = HERE / "resume_audio.tex"
-RESUME_AUDIO_OUT = REPO / "assets" / "pdf" / "Resume_Behzad_Audio.pdf"
+RESUME_AUDIO_OUT = REPO / "assets" / "pdf" / "Resume_Behzad_Audio_WithSummary.pdf"
 # Same sources without the Summary section, for sending with applications
-RESUME_NOSUM_OUT = REPO / "assets" / "pdf" / "Behzad_Haki_Resume.pdf"
-RESUME_AUDIO_NOSUM_OUT = REPO / "assets" / "pdf" / "Behzad_Haki_Resume_Audio.pdf"
+RESUME_NOSUM_OUT = REPO / "assets" / "pdf" / "Resume_Behzad.pdf"
+RESUME_AUDIO_NOSUM_OUT = REPO / "assets" / "pdf" / "Resume_Behzad_Audio.pdf"
 MD_OUT   = REPO / "_pages" / "cv.md"
 
 # Single bib source — the main site bib (richer metadata, used for both web page and PDF)
@@ -618,7 +618,7 @@ hide_title: true
 ---
 
 <div style="text-align:right; margin-bottom:1.5rem;">
-  <a href="/assets/pdf/Resume_Behzad.pdf" class="pub-link" target="_blank">⬇&nbsp;Resume (2&nbsp;pages)</a>
+  <a href="/assets/pdf/Resume_Behzad_WithSummary.pdf" class="pub-link" target="_blank">⬇&nbsp;Resume (2&nbsp;pages)</a>
   &nbsp;
   <a href="/assets/pdf/CV_Behzad.pdf" class="pub-link" target="_blank">⬇&nbsp;Academic CV (full)</a>
 </div>

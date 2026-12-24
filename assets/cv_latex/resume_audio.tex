@@ -31,6 +31,13 @@
 \newif\iffirstentry
 \newcommand{\entry}[4]{\par\iffirstentry\global\firstentryfalse\else\vspace{6pt}\fi\textbf{#1} \hfill #2\\* \textit{#3} \hfill \textit{#4}\par\nobreak\vspace{1pt}}
 
+% parser safety (see check_resume.py): write real space characters, and turn off kerning and
+% ligatures, which some parsers misread ("T echnology"). Dashes (codes 21, 45) keep theirs
+% so that -- still becomes an en dash. Covers each font size and style used below.
+\newcount\kc
+\newcommand{\nokern}{\kc=0 \loop\ifnum\kc<256 \ifnum\kc=45 \else\ifnum\kc=21 \else\iffontchar\font\kc \tagcode\font\kc=-7 \fi\fi\fi\advance\kc1 \repeat}
+\AtBeginDocument{\pdfinterwordspaceon{\nokern\itshape\nokern\upshape\bfseries\nokern\LARGE\nokern\normalsize\mdseries\large\nokern\scshape\nokern\normalfont\small\nokern\itshape\nokern}}
+
 \begin{document}
 
 % ───────────────────────────── Header
@@ -60,8 +67,8 @@ Background in electrical engineering, DSP and acoustics, including five years as
 
 % ───────────────────────────── Skills
 \section{Skills}
-\textbf{Machine Learning:} PyTorch, TensorFlow, Transformers, VAEs and autoencoders, generative sequence modeling, sequence representation and tokenization design, neural audio codecs, fine-tuning and integration of pretrained models, evaluation of generative models (objective metrics, user studies, participatory design), experiment tracking and monitoring (Weights \& Biases), dataset design, collection, curation and augmentation, data analysis (pandas), visualization and inspection\\[3pt]
-\textbf{Development \& Deployment:} C/C++, Python, TorchScript/LibTorch, ONNX, low-latency, on-device, streaming and multi-threaded inference, inference optimization under compute limits, parallel GPU training and hyperparameter sweeps on HPC clusters (Slurm, W\&B Sweeps), JUCE (VST3/AU plugins), WebAssembly, Docker, Linux, Git, software testing\\[3pt]
+\textbf{Machine Learning:} PyTorch, TensorFlow, Transformers, VAEs and autoencoders, generative sequence modeling, sequence representation and tokenization design, neural audio codecs, fine-tuning and integration of pretrained models, evaluation of generative models (objective metrics, user studies, participatory design), experiment tracking and monitoring (Weights \& Biases), dataset design, collection, curation and augmentation, data analysis (NumPy, SciPy, pandas), visualization and inspection\\[3pt]
+\textbf{Development \& Deployment:} C/C++, Python, TorchScript/LibTorch, ONNX, low-latency, on-device, streaming and multi-threaded inference, inference optimization and benchmarking under compute limits, parallel GPU training and hyperparameter sweeps on HPC clusters (Slurm, W\&B Sweeps), JUCE (VST3/AU plugins), WebAssembly, Docker, Linux, Git, software testing\\[3pt]
 \textbf{Signal Processing:} DSP, time--frequency analysis, audio feature extraction, Essentia, librosa, torchaudio, soundfile, ffmpeg, SoX, MATLAB, Max/MSP, Pure Data\\[3pt]
 \textbf{Hardware:} Circuit design, PCB design and manufacturing, testing, Eurorack module development\\[3pt]
 \textbf{Acoustics:} EASE, CadnaA, ARTA, winMLS, LEAP EnclosureShop and CrossoverShop

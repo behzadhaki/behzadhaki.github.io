@@ -7,7 +7,7 @@ hide_title: true
 ---
 
 <div style="text-align:right; margin-bottom:1.5rem;">
-  <a href="/assets/pdf/Resume_Behzad.pdf" class="pub-link" target="_blank">⬇&nbsp;Resume (2&nbsp;pages)</a>
+  <a href="/assets/pdf/Resume_Behzad_WithSummary.pdf" class="pub-link" target="_blank">⬇&nbsp;Resume (2&nbsp;pages)</a>
   &nbsp;
   <a href="/assets/pdf/CV_Behzad.pdf" class="pub-link" target="_blank">⬇&nbsp;Academic CV (full)</a>
 </div>
