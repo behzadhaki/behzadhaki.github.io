@@ -32,6 +32,9 @@ RESUME_TEX = HERE / "resume.tex"
 RESUME_OUT = REPO / "assets" / "pdf" / "Resume_Behzad.pdf"
 RESUME_AUDIO_TEX = HERE / "resume_audio.tex"
 RESUME_AUDIO_OUT = REPO / "assets" / "pdf" / "Resume_Behzad_Audio.pdf"
+# Same sources without the Summary section, for sending with applications
+RESUME_NOSUM_OUT = REPO / "assets" / "pdf" / "Behzad_Haki_Resume.pdf"
+RESUME_AUDIO_NOSUM_OUT = REPO / "assets" / "pdf" / "Behzad_Haki_Resume_Audio.pdf"
 MD_OUT   = REPO / "_pages" / "cv.md"
 
 # Single bib source — the main site bib (richer metadata, used for both web page and PDF)
@@ -630,7 +633,7 @@ hide_title: true
 # PDF compilation
 # ══════════════════════════════════════════════════════════════════════════
 
-def compile_pdf(tex_path: Path, bib_path: Path, out_pdf: Path):
+def compile_pdf(tex_path: Path, bib_path: Path, out_pdf: Path, no_summary: bool = False):
     # Common install locations for BasicTeX / MacTeX on macOS
     _EXTRA_TEX_DIRS = [
         "/Library/TeX/texbin",
@@ -673,6 +676,9 @@ def compile_pdf(tex_path: Path, bib_path: Path, out_pdf: Path):
         bib_text = remove_hidden_bib_entries(bib_text)
         (tmp / "publications.bib").write_text(bib_text, encoding="utf-8")
         stem = tex_path.stem
+        if no_summary:
+            tex_tmp = tmp / tex_path.name
+            tex_tmp.write_text("\\def\\nosummary{}\n" + tex_tmp.read_text(encoding="utf-8"), encoding="utf-8")
 
         def run(cmd):
             r = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True)
@@ -728,11 +734,13 @@ def main():
     if RESUME_TEX.exists():
         print("\nCompiling resume PDF ...")
         compile_pdf(RESUME_TEX, SITE_BIB, RESUME_OUT)
+        compile_pdf(RESUME_TEX, SITE_BIB, RESUME_NOSUM_OUT, no_summary=True)
 
     # 6. Compile the audio-focused resume variant
     if RESUME_AUDIO_TEX.exists():
         print("\nCompiling audio resume PDF ...")
         compile_pdf(RESUME_AUDIO_TEX, SITE_BIB, RESUME_AUDIO_OUT)
+        compile_pdf(RESUME_AUDIO_TEX, SITE_BIB, RESUME_AUDIO_NOSUM_OUT, no_summary=True)
 
     print("\n=== Done ===")
     print("Run  bundle exec jekyll serve  to preview the site.")

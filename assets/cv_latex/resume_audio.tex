@@ -11,19 +11,25 @@
 \usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
+% no automatic hyphenation: keeps words whole for resume parsers
+\hyphenpenalty=10000
+\emergencystretch=3em
+% page breaks: never split two-line entries, or strand a heading from its bullets
+\clubpenalty=10000
+\widowpenalty=10000
 \input{glyphtounicode}
 \pdfgentounicode=1
 
 \definecolor{accent}{HTML}{1F3A5F}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt,label={\normalsize\textbullet}}
+\setlist[itemize]{beginpenalty=10000,leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt,label={\normalsize\textbullet}}
 \titleformat{\section}{\large\scshape\raggedright}{}{0em}{}[\vspace{-0.6ex}\titlerule\global\firstentrytrue\prevdepth=0pt]
 \titlespacing*{\section}{0pt}{13pt}{2.7pt}
 
 % \entry{Organization}{Location}{Role or degree}{Dates}
 \newif\iffirstentry
-\newcommand{\entry}[4]{\par\iffirstentry\global\firstentryfalse\else\vspace{6pt}\fi\textbf{#1} \hfill #2\\ \textit{#3} \hfill \textit{#4}\par\vspace{1pt}}
+\newcommand{\entry}[4]{\par\iffirstentry\global\firstentryfalse\else\vspace{6pt}\fi\textbf{#1} \hfill #2\\* \textit{#3} \hfill \textit{#4}\par\nobreak\vspace{1pt}}
 
 \begin{document}
 
@@ -31,9 +37,9 @@
 \begin{center}
 {\LARGE\bfseries Behzad Haki\par}
 \vspace{5pt}
-{\large Machine Learning Researcher \,·\, Audio \& Music AI \,·\, Real-Time Generative Models\par}
+{\large Machine Learning Research Engineer\par}
 \vspace{5pt}
-{\small Based in Barcelona, Spain; open to relocate \,|\, +34 684 306 775\\[2pt]
+{\small Based in Barcelona, Spain \,|\, +34 684 306 775\\[2pt]
 \href{mailto:haki.behzad@gmail.com}{haki.behzad@gmail.com} \,|\,
 \href{https://behzadhaki.com}{behzadhaki.com} \,|\,
 \href{https://github.com/behzadhaki}{github.com/behzadhaki} \,|\,
@@ -42,24 +48,34 @@
 {\small\itshape Authorized to work in Canada and Spain \,—\, no sponsorship required\par}
 \end{center}
 
-% ───────────────────────────── Summary
+% ───────────────────────────── Summary (left out when \nosummary is defined; render_cv.py builds both)
+\ifdefined\nosummary\else
 \section{Summary}
-Machine learning researcher in audio and music, with a PhD and 7+ years of engineering experience. I own projects end to end: collecting and curating datasets,
-designing representations, designing and developing model architectures in PyTorch, training them, and shipping them as
-real-time C++ plugins and embedded hardware. I reuse or fine-tune existing models where they fit and build specialized ones where they don't, and integrate both into larger real-time systems. I work in both the audio and symbolic (MIDI) domains, and I build with
-musicians through participatory design, so the tools I ship are shaped by the people who play them. Background
-in electrical engineering, DSP and acoustics, including five years as an acoustic engineering consultant.
+Machine learning research engineer in audio and music, with a PhD and 7+ years of engineering experience. I own
+projects end to end, from collecting and curating datasets and designing model architectures in PyTorch to shipping
+them as real-time C++ plugins and embedded hardware. I reuse or fine-tune existing models where they fit and build
+specialized ones where they don't, across audio and symbolic (MIDI) domains, designed together with musicians.
+Background in electrical engineering, DSP and acoustics, including five years as an acoustic engineering consultant.
+\fi
+
+% ───────────────────────────── Skills
+\section{Skills}
+\textbf{Machine Learning:} PyTorch, TensorFlow, Transformers, VAEs and autoencoders, generative sequence modeling, sequence representation and tokenization design, neural audio codecs, fine-tuning and integration of pretrained models, evaluation of generative models (objective metrics, user studies, participatory design), experiment tracking and monitoring (Weights \& Biases), dataset design, collection, curation and augmentation, data analysis (pandas), visualization and inspection\\[3pt]
+\textbf{Development \& Deployment:} C/C++, Python, TorchScript/LibTorch, ONNX, low-latency, on-device, streaming and multi-threaded inference, inference optimization under compute limits, parallel GPU training and hyperparameter sweeps on HPC clusters (Slurm, W\&B Sweeps), JUCE (VST3/AU plugins), WebAssembly, Docker, Linux, Git, software testing\\[3pt]
+\textbf{Signal Processing:} DSP, time--frequency analysis, audio feature extraction, Essentia, librosa, torchaudio, soundfile, ffmpeg, SoX, MATLAB, Max/MSP, Pure Data\\[3pt]
+\textbf{Hardware:} Circuit design, PCB design and manufacturing, testing, Eurorack module development\\[3pt]
+\textbf{Acoustics:} EASE, CadnaA, ARTA, winMLS, LEAP EnclosureShop and CrossoverShop
 
 % ───────────────────────────── Experience
 \section{Experience}
 
 \entry{Independent Research}{Barcelona, Spain}{Independent Researcher -- in collaboration with the Music Technology Group, UPF}{Jan 2026 -- Present}
 \begin{itemize}
-  \item Co-led a real-time sound synthesis and processing framework based on a low-latency fractional Fourier
+  \item Co-led a sound synthesis and processing framework based on a low-latency fractional Fourier
         transform, released as Max/Max for Live devices and WebAssembly widgets.
-  \item Led deployment and benchmarking of a neural synthesizer that replaces numerical solvers with a real-time
-        model.
-  \item Developing real-time generative tools on neural audio codecs (EnCodec, SNAC): a streaming ONNX port
+  \item Led deployment and benchmarking of a neural synthesizer that replaces numerical solvers with a fast
+        neural model.
+  \item Developing generative tools on neural audio codecs (EnCodec, SNAC): a streaming ONNX port
         (\href{https://github.com/behzadhaki/RT_EnCodec}{link}), Max externals, and experiments in granular and rhythm-based generation; v1 releases planned
         for early 2027.
   \item Developing a physical-modeling web app for organ-pipe design, manufacturing and real-time performance;
@@ -83,7 +99,7 @@ in electrical engineering, DSP and acoustics, including five years as an acousti
 \entry{Music Technology Group, Universitat Pompeu Fabra}{Barcelona, Spain}{PhD Researcher}{Nov 2019 -- Nov 2023}
 \begin{itemize}
   \item Owned three real-time drum accompaniment systems end to end, from data and evaluation tooling to deployment.
-  \item Designed and compared representation strategies for audio and symbolic data, enabling efficient modeling for \mbox{real-time} generation.
+  \item Designed and compared representation strategies for audio and symbolic data, enabling efficient generation for interactive use.
   \item Worked in both domains: MIDI-driven models, and audio-to-symbolic models that complete audio drum loops.
   \item Co-designed the systems with a professional musician over several years, leading to live concerts at CCCB
         and Palau Güell (2024).
@@ -103,14 +119,6 @@ in electrical engineering, DSP and acoustics, including five years as an acousti
         measurements, and loudspeaker and haptic vibration systems for amusement-park ride simulators.
   \item Developed specialized software implementing acoustic standards, and wrote technical memorandums and reports.
 \end{itemize}
-
-% ───────────────────────────── Skills
-\section{Skills}
-\textbf{Machine Learning:} PyTorch, TensorFlow, Transformers, VAEs and autoencoders, generative sequence modeling, sequence representation and tokenization design, neural audio codecs, fine-tuning and integration of pretrained models, evaluation of generative models (objective metrics, user studies, participatory design), experiment tracking and monitoring (Weights \& Biases), dataset design, collection, curation and augmentation, data analysis (pandas), visualization and inspection\\[3pt]
-\textbf{Deployment:} C/C++, Python, TorchScript/LibTorch, ONNX, inference optimization under latency and compute limits, real-time and multi-threaded inference, parallel GPU training and hyperparameter sweeps on HPC clusters (Slurm, W\&B Sweeps), JUCE (VST3/AU plugins), WebAssembly, Docker, Linux, Git, software testing\\[3pt]
-\textbf{Signal Processing:} DSP, time--frequency analysis, audio feature extraction, Essentia, librosa, torchaudio, soundfile, ffmpeg, SoX, MATLAB, Max/MSP, Pure Data\\[3pt]
-\textbf{Hardware:} Circuit design, PCB design and manufacturing, testing, Eurorack module development\\[3pt]
-\textbf{Acoustics:} EASE, CadnaA, ARTA, winMLS, LEAP EnclosureShop and CrossoverShop
 
 % ───────────────────────────── Education
 \section{Education}
@@ -143,7 +151,7 @@ Project names link to code or project pages; full list with demos at \href{https
         performance with drums for \mbox{sessions} of any length, and can predict the performer's next steps to improvise alone;
         trained on about 66k groove/drum pairs from the Lakh MIDI Dataset and deployed as a real-time plugin.
   \item \textbf{\href{https://behzadhaki.com/works/plugins/groove-transformer/}{GrooveTransformer VST}} (2025) and
-        \textbf{\href{https://behzadhaki.com/works/hardware/groove-transformer-eurorack/}{Eurorack module}} (2023--2025): real-time generative rhythm
+        \textbf{\href{https://behzadhaki.com/works/hardware/groove-transformer-eurorack/}{Eurorack module}} (2023--2025): generative rhythm
         sequencer driven by live MIDI or audio input, as a plugin and as hardware.
   \item \textbf{\href{https://behzadhaki.com/works/plugins/humanize-candombe-vst/}{HumanizeCandombe VST}} (2025): adds learned candombe microtiming and dynamics to quantized MIDI.
   \item \textbf{\href{https://behzadhaki.com/works/plugins/freesound-rack/}{Freesound Rack}} (2025): VST, AU and standalone plugin that searches and loads Freesound sounds
@@ -159,7 +167,4 @@ Project names link to code or project pages; full list with demos at \href{https
   \item \textbf{Reviewer}: ISMIR (2025), ICMC (2025), NIME (2020, 2024, 2025), AIMC (2023, 2025).
   \item \textbf{Workshop lead}: \textit{Deploying Neural Networks as VST3 Plugins}, AIMC 2023 (University of Sussex).
 \end{itemize}
-\section{Languages}
-English (fluent) \,·\, Farsi (fluent) \,·\, Spanish (A2)
-
 \end{document}

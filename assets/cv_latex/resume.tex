@@ -11,19 +11,25 @@
 \usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
+% no automatic hyphenation: keeps words whole for resume parsers
+\hyphenpenalty=10000
+\emergencystretch=3em
+% page breaks: never split two-line entries, or strand a heading from its bullets
+\clubpenalty=10000
+\widowpenalty=10000
 \input{glyphtounicode}
 \pdfgentounicode=1
 
 \definecolor{accent}{HTML}{1F3A5F}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt,label={\normalsize\textbullet}}
+\setlist[itemize]{beginpenalty=10000,leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt,label={\normalsize\textbullet}}
 \titleformat{\section}{\large\scshape\raggedright}{}{0em}{}[\vspace{-0.6ex}\titlerule\global\firstentrytrue\prevdepth=0pt]
 \titlespacing*{\section}{0pt}{13pt}{2.7pt}
 
 % \entry{Organization}{Location}{Role or degree}{Dates}
 \newif\iffirstentry
-\newcommand{\entry}[4]{\par\iffirstentry\global\firstentryfalse\else\vspace{6pt}\fi\textbf{#1} \hfill #2\\ \textit{#3} \hfill \textit{#4}\par\vspace{1pt}}
+\newcommand{\entry}[4]{\par\iffirstentry\global\firstentryfalse\else\vspace{6pt}\fi\textbf{#1} \hfill #2\\* \textit{#3} \hfill \textit{#4}\par\nobreak\vspace{1pt}}
 
 \begin{document}
 
@@ -31,9 +37,9 @@
 \begin{center}
 {\LARGE\bfseries Behzad Haki\par}
 \vspace{5pt}
-{\normalsize Machine Learning Researcher \,·\, Generative Sequence Models \,·\, End-to-End ML, from Data to Deployment\par}
+{\large Machine Learning Research Engineer\par}
 \vspace{5pt}
-{\small Based in Barcelona, Spain; open to relocate \,|\, +34 684 306 775\\[2pt]
+{\small Based in Barcelona, Spain \,|\, +34 684 306 775\\[2pt]
 \href{mailto:haki.behzad@gmail.com}{haki.behzad@gmail.com} \,|\,
 \href{https://behzadhaki.com}{behzadhaki.com} \,|\,
 \href{https://github.com/behzadhaki}{github.com/behzadhaki} \,|\,
@@ -42,24 +48,34 @@
 {\small\itshape Authorized to work in Canada and Spain \,—\, no sponsorship required\par}
 \end{center}
 
-% ───────────────────────────── Summary
+% ───────────────────────────── Summary (left out when \nosummary is defined; render_cv.py builds both)
+\ifdefined\nosummary\else
 \section{Summary}
-Machine learning researcher with a PhD and 7+ years of
-engineering experience. I own ML projects end to end: collecting and curating data, designing representations, designing and developing model architectures in PyTorch, training and evaluating them, and
-deploying them for low-latency inference in C++ on desktop and embedded hardware. I reuse or fine-tune existing models where they fit and build specialized ones where they don't, and integrate both into larger real-time systems. My models work with both
-continuous signals and discrete event sequences, and run in real time under tight latency and compute limits. I design systems together with their end users, giving equal weight to the interaction design and the engineering underneath it. Most of my work has been applied to audio and music, often drawing on methods from other domains
-such as NLP and computer vision.
+Machine learning research engineer with a PhD and 7+ years of engineering experience. I own ML projects end to end,
+from collecting and curating data and designing model architectures in PyTorch to deploying them for low-latency,
+on-device C++ inference on desktop and embedded hardware. I reuse or fine-tune existing models where they fit and build
+specialized ones where they don't, for both continuous signals and event sequences. Most of my work is in audio
+and music, drawing on methods from NLP and computer vision, and designed together with end users.
+\fi
+
+% ───────────────────────────── Skills
+\section{Skills}
+\textbf{Machine Learning:} PyTorch, TensorFlow, Transformers, VAEs and autoencoders, generative sequence modeling, sequence representation and tokenization design, neural audio codecs, fine-tuning and integration of pretrained models, evaluation of generative models (objective metrics, user studies, participatory design), experiment tracking and monitoring (Weights \& Biases), dataset design, collection, curation and augmentation, data analysis (pandas), visualization and inspection\\[3pt]
+\textbf{Development \& Deployment:} Python, C/C++, TorchScript/LibTorch, ONNX, low-latency, on-device, streaming and multi-threaded inference, inference optimization under compute limits, parallel GPU training and hyperparameter sweeps on HPC clusters (Slurm, W\&B Sweeps), JUCE (VST3/AU plugins), WebAssembly, Docker, Linux, Git, software testing\\[3pt]
+\textbf{Signal Processing:} DSP, time--frequency analysis, audio feature extraction, Essentia, librosa, torchaudio, soundfile, ffmpeg, SoX, MATLAB, Max/MSP, Pure Data\\[3pt]
+\textbf{Hardware:} Circuit design, PCB design and manufacturing, testing, Eurorack module development\\[3pt]
+\textbf{Acoustics:} EASE, CadnaA, ARTA, winMLS, LEAP EnclosureShop and CrossoverShop
 
 % ───────────────────────────── Experience
 \section{Experience}
 
 \entry{Independent Research}{Barcelona, Spain}{Independent Researcher -- in collaboration with the Music Technology Group, UPF}{Jan 2026 -- Present}
 \begin{itemize}
-  \item Co-led a real-time signal synthesis and processing framework based on a low-latency fractional Fourier
-        transform, released as real-time devices and WebAssembly widgets.
-  \item Led deployment and benchmarking of a neural synthesizer that replaces numerical solvers with a real-time
-        model.
-  \item Developing real-time generative tools on neural audio codecs (EnCodec, SNAC): a streaming ONNX port
+  \item Co-led a signal synthesis and processing framework based on a low-latency fractional Fourier
+        transform, released as real-time audio devices and in-browser WebAssembly widgets.
+  \item Led deployment and benchmarking of a neural synthesizer that replaces numerical solvers with a fast
+        neural model.
+  \item Developing generative tools on neural audio codecs (EnCodec, SNAC): a streaming ONNX port
         (\href{https://github.com/behzadhaki/RT_EnCodec}{link}), Max externals, and experiments in granular and rhythm-based generation; v1 releases planned
         for early 2027.
   \item Developing a physical-modeling web app for organ-pipe design, manufacturing and real-time performance;
@@ -81,11 +97,11 @@ such as NLP and computer vision.
 
 \entry{Music Technology Group, Universitat Pompeu Fabra}{Barcelona, Spain}{PhD Researcher}{Nov 2019 -- Nov 2023}
 \begin{itemize}
-  \item Owned the full pipeline for three real-time generative systems, from data collection to low-latency CPU
-        deployment.
-  \item Designed and compared representation strategies for audio and symbolic data, enabling efficient modeling for \mbox{real-time} generation.
-  \item Built models that take audio signals or event sequences (MIDI) as input and generate event sequences in real
-        time.
+  \item Owned the full pipeline for three interactive generative systems, from data collection to low-latency on-device
+        CPU deployment.
+  \item Designed and compared representation strategies for audio and symbolic data, enabling efficient generation for interactive use.
+  \item Built models that take audio signals or event sequences (MIDI) as input and generate event sequences as
+        streaming output.
   \item Built NeuralMidiFx, an open-source C++ framework that deploys PyTorch models as desktop plugins with
         multi-threaded inference.
   \item Created TapTamDrum, an open dataset of 1,116 expert-performed drum-pattern reductions, and repurposed \mbox{existing}
@@ -104,14 +120,6 @@ such as NLP and computer vision.
         measurements, and loudspeaker and haptic vibration systems for amusement-park ride simulators.
   \item Developed specialized software implementing acoustic standards, and wrote technical memorandums and reports.
 \end{itemize}
-
-% ───────────────────────────── Skills
-\section{Skills}
-\textbf{Machine Learning:} PyTorch, TensorFlow, Transformers, VAEs and autoencoders, generative sequence modeling, sequence representation and tokenization design, neural audio codecs, fine-tuning and integration of pretrained models, evaluation of generative models (objective metrics, user studies, participatory design), experiment tracking and monitoring (Weights \& Biases), dataset design, collection, curation and augmentation, data analysis (pandas), visualization and inspection\\[3pt]
-\textbf{Deployment:} C/C++, Python, TorchScript/LibTorch, ONNX, inference optimization under latency and compute limits, real-time and multi-threaded inference, parallel GPU training and hyperparameter sweeps on HPC clusters (Slurm, W\&B Sweeps), JUCE (VST3/AU plugins), WebAssembly, Docker, Linux, Git, software testing\\[3pt]
-\textbf{Signal Processing:} DSP, time--frequency analysis, audio feature extraction, Essentia, librosa, torchaudio, soundfile, ffmpeg, SoX, MATLAB, Max/MSP, Pure Data\\[3pt]
-\textbf{Hardware:} Circuit design, PCB design and manufacturing, testing, Eurorack module development\\[3pt]
-\textbf{Acoustics:} EASE, CadnaA, ARTA, winMLS, LEAP EnclosureShop and CrossoverShop
 
 % ───────────────────────────── Education
 \section{Education}
@@ -144,8 +152,8 @@ Project names link to code or project pages; full list with demos at \href{https
         performance with drums for \mbox{sessions} of any length, and can predict the performer's next steps to improvise alone;
         trained on about 66k groove/drum pairs from the Lakh MIDI Dataset and deployed as a real-time plugin.
   \item \textbf{\href{https://behzadhaki.com/works/plugins/groove-transformer/}{GrooveTransformer}} (2020--2025): suite of Transformer and VAE generative sequence models, shipped as a
-        real-time desktop plugin and as an embedded hardware module that runs the model on the device.
-  \item \textbf{\href{https://behzadhaki.com/works/frameworks/neural-midi-fx/}{NeuralMidiFx}} (2023): C++ framework for deploying PyTorch models in real-time desktop applications.
+        desktop plugin and as an embedded hardware module with on-device inference.
+  \item \textbf{\href{https://behzadhaki.com/works/frameworks/neural-midi-fx/}{NeuralMidiFx}} (2023): C++ framework for deploying PyTorch models in desktop plugins.
 \end{itemize}
 
 % ───────────────────────────── Teaching & Mentoring
@@ -156,7 +164,4 @@ Project names link to code or project pages; full list with demos at \href{https
   \item \textbf{Reviewer}: ISMIR (2025), ICMC (2025), NIME (2020, 2024, 2025), AIMC (2023, 2025).
   \item \textbf{Workshop lead}: \textit{Deploying Neural Networks as VST3 Plugins}, AIMC 2023 (University of Sussex).
 \end{itemize}
-\section{Languages}
-English (fluent) \,·\, Farsi (fluent) \,·\, Spanish (A2)
-
 \end{document}
